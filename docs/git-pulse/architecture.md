@@ -140,7 +140,7 @@ Git Pulse exposes a **Stateless Streamable HTTP** MCP Server (`@modelcontextprot
 Because `git-pulse-server` runs as a stateless Vercel Serverless function, scheduled standups use the **Central Gateway Cron Broker** (`POST /api/v1/cron/jobs`) rather than an in-process timer:
 
 1. **Automatic Cron Synchronization (`daily-standup-tick`)**:
-   - Saving an enabled `AutoStandupConfig` (`PUT /api/v1/auto-standup/config`) automatically upserts the shared 15-minute tick job (`endpointPath: /internal/cron/daily-standup-tick`) on Central Gateway via S2S HMAC-SHA256, attaching `X-Cron-Secret` (`CRON_SECRET`) encrypted at rest inside Central Gateway.
+   - Saving an enabled `AutoStandupConfig` (`PUT /api/v1/auto-standup/config`) automatically upserts the shared tick job (`endpointPath: /internal/cron/daily-standup-tick`) on Central Gateway via S2S HMAC-SHA256 matching the exact active `HH:mm` schedule (falling back to 15-minute UTC ticks when active schedules span multiple timezones or >24 daily slots), attaching `X-Cron-Secret` (`CRON_SECRET`) encrypted at rest inside Central Gateway.
    - `CronSecretGuard` validates incoming ticks via constant-time `crypto.timingSafeEqual` on SHA-256 digests and fails closed (`503`) if `CRON_SECRET` is unset.
 2. **Idempotent Per-User Pipeline (`auto_standup_configs` / `auto_standup_runs`)**:
    - Evaluates each opted-in user's local calendar date, ISO weekday (`1..7`), and `HH:mm` schedule (`20:00 Asia/Ho_Chi_Minh` by default) within a `22s` soft execution budget (`MAX_USERS_PER_TICK = 5`) to stay safely beneath Vercel and `cron-job.org` `30s` limits.
