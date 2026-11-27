@@ -51,6 +51,7 @@ flowchart TD
   - `JWT_SECRET`: High-entropy 256-bit token signing secret
   - `GITHUB_TOKEN_ENCRYPTION_KEY`: 256-bit hex master key for AES-256-GCM + HKDF derivation
   - `S2S_ENCRYPTION_KEY`: 256-bit hex key for S2S Vault encryption at rest
+  - `CRON_SECRET`: High-entropy shared secret validating inbound `X-Cron-Secret` ticks from Central Gateway's Cron Broker (`/api/v1/internal/cron/daily-standup-tick`)
   - `GATEWAY_URL`: `https://central-gateway-server.vercel.app/api/v1`
   - `CORS_ORIGIN`: Whitelist of trusted frontend domains
 

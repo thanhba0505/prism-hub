@@ -267,7 +267,31 @@ Authenticated via `Authorization: Bearer gp_mcp_...` (`McpAuthGuard`, `@Throttle
 
 ---
 
-## 8. Service-to-Service (S2S) Protocol
+## 8. Auto Daily Standup (`AutoStandupModule`)
+
+### `GET /auto-standup`
+
+Returns the current user's `AutoStandupConfig`, readiness checklist (`githubReady`, `aiReady`, `parabolReady`, `parabolMeetingSelected`), and the latest 15 `AutoStandupRun` records (`JwtAuthGuard`).
+
+### `PUT /auto-standup/config`
+
+Saves `enabled`, `timezone` (IANA), `runTime` (`HH:mm`), ISO `weekdays` (`1..7`), `reportPlatform` (`PARABOL`), `parabolConnectionId`, `parabolMeetingId`, `parabolPromptId`, and `shareImmediately`. Validates the target Parabol meeting live when enabling and automatically syncs the `daily-standup-tick` job on Central Gateway Cron Broker (`POST /api/v1/cron/jobs`).
+
+### `POST /auto-standup/run-now`
+
+Manually runs today's Auto Daily Standup pipeline for the authenticated user (`@Throttle` 3 req/min), persisting `SUCCESS`, `SKIPPED_NO_ACTIVITY`, or `FAILED`.
+
+### `POST /auto-standup/sync-cron`
+
+Re-synchronizes the shared `daily-standup-tick` schedule on Central Gateway Cron Broker (`@Throttle` 5 req/min).
+
+### `POST /internal/cron/daily-standup-tick`
+
+Internal Cron Broker webhook guarded exclusively by `CronSecretGuard` (`X-Cron-Secret`, `@SkipThrottle()`). Evaluates all enabled user schedules within a `22s` soft execution budget (`MAX_USERS_PER_TICK = 5`) and runs due users idempotently (`@@unique([userId, runDate])`).
+
+---
+
+## 9. Service-to-Service (S2S) Protocol
 
 Inbound S2S requests from Central Gateway or Wonderlab require:
 

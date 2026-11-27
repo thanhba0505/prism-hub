@@ -49,6 +49,7 @@ Central Gateway and Wonderlab pre-shared API keys and secrets stored in PostgreS
 
 - Inbound requests are verified timing-safely via `crypto.timingSafeEqual`.
 - Clock skew is capped at 5 minutes (`300,000ms`) to thwart replay attacks.
+- Scheduled standup ticks (`POST /api/v1/internal/cron/daily-standup-tick`) are guarded by `CronSecretGuard`, comparing SHA-256 digests of `X-Cron-Secret` and `CRON_SECRET` via `crypto.timingSafeEqual` and failing closed (`503`) if `CRON_SECRET` is unset. Any execution error persisted to `auto_standup_runs.error_message` is sanitized through `redactTokens`.
 
 ---
 
