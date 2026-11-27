@@ -132,3 +132,17 @@ Git Pulse exposes a **Stateless Streamable HTTP** MCP Server (`@modelcontextprot
    - Authenticated MCP clients (`Authorization: Bearer gp_mcp_...`) can execute day-to-day workflows: scanning GitHub activity, resolving PRs, creating/updating `TrackingTask` PR groups (`create_task_group`, `add_prs_to_task_group`, `sync_task_pr_states`), running dual-mode standup synthesis (`summarize_prs_ai` via account BYOK Gemini/Groq or `save_report` with `AiEngineType.MCP_AGENT`), updating non-secret `UserSettings`, and pushing drafts to Parabol (`submit_parabol_standup`).
 2. **Scoped Key Storage (`mcp_api_keys`)**:
    - Raw `gp_mcp_...` tokens are displayed once at creation and stored solely as SHA-256 `tokenHash` digests with per-key scopes (`read:activity`, `write:activity`, `read:tasks`, `write:tasks`, `ai:summarize`, `read:reports`, `write:reports`, `read:settings`, `write:settings`, `write:parabol`) and optional expiration.
+
+---
+
+## 7. Auto Daily Standup (`AutoStandupModule` & Central Gateway Cron Broker)
+
+Because `git-pulse-server` runs as a stateless Vercel Serverless function, scheduled standups use the **Central Gateway Cron Broker** (`POST /api/v1/cron/jobs`) rather than an in-process timer:
+
+1. **Automatic Cron Synchronization (`daily-standup-tick`)**:
+   - Saving an enabled `AutoStandupConfig` (`PUT /api/v1/auto-standup/config`) automatically upserts the shared 15-minute tick job (`endpointPath: /internal/cron/daily-standup-tick`) on Central Gateway via S2S HMAC-SHA256, attaching `X-Cron-Secret` (`CRON_SECRET`) encrypted at rest inside Central Gateway.
+   - `CronSecretGuard` validates incoming ticks via constant-time `crypto.timingSafeEqual` on SHA-256 digests and fails closed (`503`) if `CRON_SECRET` is unset.
+2. **Idempotent Per-User Pipeline (`auto_standup_configs` / `auto_standup_runs`)**:
+   - Evaluates each opted-in user's local calendar date, ISO weekday (`1..7`), and `HH:mm` schedule (`20:00 Asia/Ho_Chi_Minh` by default) within a `22s` soft execution budget (`MAX_USERS_PER_TICK = 5`) to stay safely beneath Vercel and `cron-job.org` `30s` limits.
+   - Locks `(userId, runDate)` before invoking GitHub/AI/Parabol so retries never double-post.
+   - Requires an explicitly selected active Parabol standup meeting (`parabolMeetingId`); if missing or ended, records `FAILED` (`PARABOL_MEETING_NOT_FOUND`). Zero-commit days record `SKIPPED_NO_ACTIVITY` without submitting empty standups. Users choose Draft vs. Share immediately (`shareImmediately`) and can trigger `POST /api/v1/auto-standup/run-now` from `SettingsModal` -> **Standup Schedule**.
