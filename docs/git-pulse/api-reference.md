@@ -269,9 +269,13 @@ Authenticated via `Authorization: Bearer gp_mcp_...` (`McpAuthGuard`, `@Throttle
 
 ## 8. Auto Daily Standup (`AutoStandupModule`)
 
+### `GET /reports/summaries`, `GET /reports/submissions`, `DELETE /reports/submissions/:id`
+
+Paginated endpoints powering the 2-tab **Work Report History** modal (`?page=1&pageSize=8`, `pageSize` clamped `5..50`). `GET /reports/summaries` returns `{ items, total, page, pageSize, totalPages }` for generated AI summaries; `GET /reports/submissions` returns paginated platform delivery logs (`report_submissions`) covering manual Web UI (`MANUAL`), MCP (`MCP`), and scheduled/manual Auto Daily Standup (`AUTO_CRON`, `AUTO_MANUAL`) runs.
+
 ### `GET /auto-standup`
 
-Returns the current user's `AutoStandupConfig`, readiness checklist (`githubReady`, `aiReady`, `parabolReady`, `parabolMeetingSelected`), and the latest 15 `AutoStandupRun` records (`JwtAuthGuard`).
+Returns the current user's `AutoStandupConfig` and readiness checklist (`githubReady`, `aiReady`, `parabolReady`, `parabolMeetingSelected`) (`JwtAuthGuard`).
 
 ### `PUT /auto-standup/config`
 
