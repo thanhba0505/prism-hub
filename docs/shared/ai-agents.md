@@ -6,7 +6,7 @@
 
 ## 1. Root Guidelines & Token-Lean Skill Model
 
-- **Unified Rulebook ([`AGENTS.md`](../../AGENTS.md))**: Auto-loaded on every turn; covers all cross-service rules (ports, single-workspace Git workflow, S2S security, DB migration lockouts, TypeScript zero-`any`, Next.js/NestJS conventions, React anti-re-render discipline, and lean verification).
+- **Unified Rulebook ([`AGENTS.md`](../../AGENTS.md))**: Auto-loaded on every turn; covers all cross-service rules (ports, submodule & parallel worktree Git workflow, S2S security, DB migration lockouts, TypeScript zero-`any`, Next.js/NestJS conventions, React anti-re-render discipline, and lean verification).
 - **Zero Duplicate Skills**: Cross-service rules already present in `AGENTS.md` and unused third-party skill packs are excluded from `.agents/skills/` so agents never waste tokens or tool calls reading redundant playbooks.
 - **Service-Scoped Skills ([`.agents/skills/`](../../.agents/skills/))**: Loaded on demand only when working on a specific service's UI or OAuth2 SSO layer.
 

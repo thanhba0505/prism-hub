@@ -4,10 +4,10 @@ Authoritative engineering rulebook for AI coding assistants operating anywhere i
 
 > [!CRITICAL]
 >
-> ### 🚨 Mandatory Single-Workspace, Submodule & Standard Ports Protocol
+> ### 🚨 Mandatory Workspace, Submodule & Standard Ports Protocol
 >
 > 1. **Primary Hub Workspace**: Operate from the `prism-hub` root workspace, editing target service files under `services/<service>/`. All consolidated documentation lives in `docs/` (`docs/shared/` + `docs/<service>/`) and all skills live in `.agents/skills/`.
-> 2. **No Worktrees**: Strictly forbid creating or using git worktrees. Dev servers run directly against assigned standard ports:
+> 2. **Parallel Worktrees & Standard Ports**: Git worktrees and isolated agent workspaces (e.g. `git worktree`, subagent/swarm `share` or `branch` modes) are permitted for parallel AI coding; clean up temporary worktrees once merged/landed. Primary dev servers run on their assigned standard ports:
 >    - **Wonderlab**: Client `http://localhost:4100` | Server `http://localhost:4101` (`/api/v1`)
 >    - **Central Gateway**: Client `http://localhost:5100` | Server `http://localhost:5101` (`/api/v1`)
 >    - **Git Pulse**: Client `http://localhost:6100` | Server `http://localhost:6101` (`/api/v1`)
