@@ -275,23 +275,27 @@ Paginated endpoints powering the 2-tab **Work Report History** modal (`?page=1&p
 
 ### `GET /auto-standup`
 
-Returns the current user's `AutoStandupConfig` and readiness checklist (`githubReady`, `aiReady`, `parabolReady`, `parabolMeetingSelected`) (`JwtAuthGuard`).
+Returns the current user's `AutoStandupConfig` jobs list (`jobs[]`) and global readiness checklist (`githubReady`, `aiReady`, `parabolReady`) (`JwtAuthGuard`).
 
-### `PUT /auto-standup/config`
+### `POST /auto-standup/jobs`, `PUT /auto-standup/jobs/:id`
 
-Saves `enabled`, `timezone` (IANA), `runTime` (`HH:mm`), ISO `weekdays` (`1..7`), `reportPlatform` (`PARABOL`), `parabolConnectionId`, `parabolMeetingId`, `parabolPromptId`, and `shareImmediately`. Validates the target Parabol meeting live when enabling and automatically syncs the `daily-standup-tick` job on Central Gateway Cron Broker (`POST /api/v1/cron/jobs`).
+Creates or updates an Auto Daily Standup job (`name`, `enabled`, `timezone` IANA, `runTime` `HH:mm`, ISO `weekdays` `1..7`, `reportPlatform` `PARABOL`, `parabolConnectionId`, `parabolMeetingId`, `parabolPromptId`, `shareImmediately`). Validates the target Parabol meeting live when enabled and automatically upserts a dedicated `standup-<configId>` job on Central Gateway Cron Broker (`POST /api/v1/cron/jobs`).
 
-### `POST /auto-standup/run-now`
+### `DELETE /auto-standup/jobs/:id`
 
-Manually runs today's Auto Daily Standup pipeline for the authenticated user (`@Throttle` 3 req/min), persisting `SUCCESS`, `SKIPPED_NO_ACTIVITY`, or `FAILED`.
+Deletes the specified Auto Daily Standup job and removes its registered cron job from Central Gateway Cron Broker (`DELETE /api/v1/cron/jobs/:cronJobId`).
+
+### `POST /auto-standup/jobs/:id/run-now`
+
+Manually runs today's Auto Daily Standup pipeline for the specified job (`@Throttle` 3 req/min), persisting `SUCCESS`, `SKIPPED_NO_ACTIVITY`, or `FAILED`.
 
 ### `POST /auto-standup/sync-cron`
 
-Re-synchronizes the shared `daily-standup-tick` schedule on Central Gateway Cron Broker (`@Throttle` 5 req/min).
+Re-synchronizes all of the user's Auto Daily Standup jobs on Central Gateway Cron Broker and removes any deprecated shared tick job if present (`@Throttle` 5 req/min).
 
-### `POST /internal/cron/daily-standup-tick`
+### `POST /internal/cron/daily-standup/:configId`
 
-Internal Cron Broker webhook guarded exclusively by `CronSecretGuard` (`X-Cron-Secret`, `@SkipThrottle()`). Evaluates all enabled user schedules within a `22s` soft execution budget (`MAX_USERS_PER_TICK = 5`) and runs due users idempotently (`@@unique([userId, runDate])`).
+Internal Cron Broker webhook guarded exclusively by `CronSecretGuard` (`X-Cron-Secret`, `@SkipThrottle()`). Evaluates and executes the single specified job idempotently (`@@unique([configId, runDate])`).
 
 ---
 
