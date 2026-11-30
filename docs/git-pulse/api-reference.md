@@ -279,7 +279,7 @@ Returns the current user's `AutoStandupConfig` jobs list (`jobs[]`) and global r
 
 ### `POST /auto-standup/jobs`, `PUT /auto-standup/jobs/:id`
 
-Creates or updates an Auto Daily Standup job (`name`, `enabled`, `timezone` IANA, `runTime` `HH:mm`, ISO `weekdays` `1..7`, `reportPlatform` `PARABOL`, `parabolConnectionId`, `parabolMeetingId`, `parabolPromptId`, `shareImmediately`). Validates the target Parabol meeting live when enabled and automatically upserts a dedicated `standup-<configId>` job on Central Gateway Cron Broker (`POST /api/v1/cron/jobs`).
+Creates or updates an Auto Daily Standup job (`name`, `enabled`, `timezone` IANA, `runTime` `HH:mm`, ISO `weekdays` `1..7`, `includePersonal`, `includedOrgs`, `aiEngine`, `aiConnectionId`, `aiModel`, `aiFallbackModels`, `reportPlatform` `PARABOL`, `parabolConnectionId`, `parabolMeetingId`, `parabolPromptId`, `shareImmediately`). Validates the target Parabol meeting live when enabled and automatically upserts a dedicated `standup-<configId>` job on Central Gateway Cron Broker (`POST /api/v1/cron/jobs`).
 
 ### `DELETE /auto-standup/jobs/:id`
 
