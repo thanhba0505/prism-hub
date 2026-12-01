@@ -27,7 +27,7 @@ Applies to `services/wonderlab/client/`.
 ## 3. Anti-AI Slop & Layout Guardrails
 
 - **Bans**: No purple-to-pink gradients on buttons/text; no stacked dark glassmorphism; no 3-equal-card SaaS marketing grids; no SaaS buzzwords; no fake metrics, localhost endpoints, or tech-stack boasting in public UI.
-- **Layout & Affordance**: Use asymmetric Bento / split-pane layouts (simulation canvas left, live telemetry & controls right). Buttons use `active:scale-[0.98] transition-all duration-150` and `focus-visible:ring-2 focus-visible:ring-blue-600`.
+- **Layout & Affordance**: Use asymmetric Bento / split-pane layouts (simulation canvas left, live telemetry & controls right). Buttons use `active:scale-[0.98] transition-all duration-150` and `focus-visible:ring-2 focus-visible:ring-blue-600`. Enforce symmetric `scrollbar-gutter: stable both-edges` with `5px` `::-webkit-scrollbar` pills (`>= 3:1` contrast + `prefers-contrast: more` + Firefox fallback) on root and inner vertical scroll containers.
 - **Simulation Integrity**: Execute real random trials and mathematical equations in code — never hardcode fake convergence curves.
 
 ## 4. Dynamic Open Graph (`opengraph-image.tsx`, `1200x630`)
