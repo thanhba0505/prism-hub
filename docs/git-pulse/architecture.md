@@ -100,10 +100,10 @@ Git Pulse features a streamlined, focused activity scanner and cockpit:
    - **Theo Repo (By Repo)**: Groups activities alphabetically by repository.
 2. **Clean Activity Stream**:
    - Direct activity cards (`PrActivityCard`) present PR and commit information without cluttering individual selection checkboxes.
-3. **Cockpit Commit Selector Modal (`CommitSelectionModal`)**:
-   - Opened directly from the `{count} commit đã chọn` trigger row above the `Tạo báo cáo` action button.
+3. **Cockpit Commit Selector & Inline Scope Chips (`CommitScopeChips` / `CommitSelectionModal`)**:
+   - Inline scope chips (`Personal`, plus individual Organizations) render directly inside the selected-commits box above the `Generate Report` CTA (`CockpitAiConsole`) and stay 2-way synced with `CommitSelectionModal` (`Chi tiết >`).
    - Allows fine-grained inspection and checkbox toggling of individual commits grouped by PR/Repo.
-   - Persistent filter preferences: Checkboxes for **Cá nhân (Personal)** and **Tổ chức (Organization)** are stored in `localStorage` (`gitpulse:commit_filter:personal`, `gitpulse:commit_filter:org`) and automatically applied to new scans.
+   - Persistent filter preferences: Personal and per-organization exclusion filters are stored in `localStorage` (`gitpulse:commit_filter:personal`, `gitpulse:commit_filter:excluded_orgs`, with fallback support for legacy `gitpulse:commit_filter:org`) and automatically applied to new scans.
    - The AI summarization pipeline (`api.ai.summarize`) filters PR activities strictly down to selected commits before prompt synthesis.
 
 ---
