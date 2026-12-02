@@ -118,7 +118,7 @@ Git Pulse integrates directly with **Parabol GraphQL API** (`https://action.para
    - Connected accounts preserve stable creation order (`createdAt ASC`) with single-click default selection (`PATCH /api/v1/parabol/connections/:id/active`).
 2. **Standup Discovery, Workspace UI & Direct Submission**:
    - `GET /api/v1/parabol/standups` lists active `TeamPromptMeeting` instances across the user's Parabol teams (or resolves a pasted `https://action.parabol.co/meet/<id>` link), cached per connection for 30s.
-   - `POST /api/v1/parabol/standups/submit` serializes edited bullets (preserving `Today:` section framing) into Parabol's TipTap JSON format and calls `upsertTeamPromptResponse` (saving as a **Private Draft** by default, with an opt-in `shareImmediately` toggle that invokes `shareTeamPromptResponses`).
+   - `POST /api/v1/parabol/standups/submit` serializes edited bullets (preserving `Today:` section framing) into Parabol's TipTap JSON format and calls `upsertTeamPromptResponse` (saving as a **Private Draft** by default, with an opt-in `shareImmediately` toggle that invokes `shareTeamPromptResponses`, and automatically calling `joinMeeting` + retrying if Parabol rejects with `Viewer is not meeting member` for unjoined team standups).
    - **Standup Output & Global UX**: `StandupOutputDock` stays visible with inline content-area loading skeletons and configurable quick-delivery actions; `ToastProvider` promotes notifications into the Top Layer (`popover="manual"` + `showPopover()`) anchored at top-right above active `<dialog>` modals; `CommandPalette` (`⌘K`) exposes quick commands for Git scans, commit selection, AI provider switching, Parabol submission, and unified settings.
 
 ---
