@@ -52,6 +52,9 @@ Clears `firstlight_session` cookie.
 ### `GET /api/v1/startpage`
 Fetches the authenticated user's complete `StartpageSnapshot` (`config`, `workspaces` with nested `bookmarks` and `focusTasks`).
 
+### `GET /api/v1/startpage/meta`
+Lightweight single-row metadata check returning `{ revision: number, updatedAt: string | null }` so signed-in clients can detect remote edits on other devices without pulling the full payload on every new tab.
+
 ### `PUT /api/v1/startpage/sync`
 Atomically persists the full startpage snapshot (`config`, `workspaces`, `bookmarks`, `focusTasks`) inside a single Prisma transaction, incrementing `revision`.
 
@@ -63,12 +66,10 @@ Atomically persists the full startpage snapshot (`config`, `workspaces`, `bookma
 - `motionAmplitude`: `number` (`30`–`150`)
 - `blurPx`: `number` (`0`–`40`)
 - `surfaceOpacity`: `number` (`35`–`95`)
-- `audioVolume`: `number` (`0`–`100`)
 - `searchEngine`: `'Google' | 'Perplexity' | 'GitHub' | 'DuckDuckGo'`
-- `zenIntention`: `string`
 - `activeWorkspaceSlug`: `string`
 - `scratchpad`: `string`
-- `widgetVisibility`: `{ solar, tilt, capsule, focus, notes, eco, grain, weather }`
+- `widgetVisibility`: `{ solar, tilt, focus, notes, eco, grain, weather, locale?, clockFormat?, showSeconds?, showQuickBangs?, weatherLocation?, customBangs? }`
 - `workspaces`: `Array<{ slug, name, bookmarks[], focusTasks[] }>`
 
 ---
@@ -76,4 +77,4 @@ Atomically persists the full startpage snapshot (`config`, `workspaces`, `bookma
 ## 4. Weather Proxy (Public, Cached)
 
 ### `GET /api/v1/weather?lat=10.8231&lon=106.6297`
-Proxies current temperature and WMO weather condition from Open-Meteo with a 15-minute in-memory TTL cache keyed by rounded coordinates (`0.1°`). Falls back gracefully if upstream is unavailable.
+Proxies current temperature, WMO weather code/condition, and local daily `sunriseMinutes` / `sunsetMinutes` from Open-Meteo with a 15-minute in-memory TTL cache keyed by rounded coordinates (`0.1°`). Falls back gracefully if upstream is unavailable.
