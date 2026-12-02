@@ -32,7 +32,8 @@ Support 4 native CSS-variable themes (`html[data-mood="dawn|daylight|dusk|midnig
 
 - **Instant Render (`< 100ms`):** Hydrate immediately from safe `localStorage` snapshot (`firstlight:state:v1`, guarded with `try/catch` for sandboxed contexts) with zero loading spinner. Every change updates local cache immediately and debounces authenticated cloud sync (`PUT /api/v1/startpage/sync`, 600ms); repeat visits read cache directly without redundant `GET /startpage` unless on a fresh browser or manual Cloud Pull inside `AccountDrawer`.
 - **Key Modules:**
-  - `TopAmbientBar`: Brand mark, Circadian theme switcher (`4 Themes`), motion Pause/Play (`M`), Customize Drawer (`⌘,`), and User icon/avatar button opening `AccountDrawer` (inline Login/Register or Profile + Cloud Sync). Standalone `/login` page shares `AuthForm`.
+  - `TopAmbientBar`: Brand mark, Circadian theme switcher (`4 Themes`), motion Pause/Play (`M`), Customize Drawer (`⌘,`), and minimal `UserRound` icon button (never render user photos or status dots on the main header; user photo displays strictly inside `AccountDrawer`). Standalone `/login` page shares `AuthForm`.
+  - **Concise, Human-First Copy:** Follow `AGENTS.md` — keep buttons/checkboxes to 1–3 words (`Đăng nhập`, `Đăng ký`, `Đăng xuất`, `Ghi nhớ`, `Đồng bộ ngay`), keep status pills single-line (`whitespace-nowrap`), and never expose internal terms (`Cache-First`, `Local Cache`, `BFF`) in end-user copy.
   - `SolarClockHero`: Live SVG sun trajectory arc (`05:54 → 17:38`) + rolling-digit clock.
   - `SmartOmnibar`: Type-anywhere capture, live Bang Chips (`!gh`, `!yt`, `!mdn`, `!ai`), anchor Engine Popover (`relative z-30` wrapper + `z-50` dropdown above `AmbientWidgetsGrid` `z-10`).
   - `AmbientWidgetsGrid`: 3 specular glass cards (`Daily Focus`, `Quick Scratchpad`, `Prism Hub`) with toggleable 3D micro-tilt (`±1.3°`) and radial spotlight border.
