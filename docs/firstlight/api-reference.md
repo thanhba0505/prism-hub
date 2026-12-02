@@ -25,19 +25,16 @@ Returns server liveness, PostgreSQL connectivity, and root `package.json` versio
 
 ---
 
-## 2. Authentication & Central Gateway SSO
+## 2. Authentication (Central Gateway BFF Proxy)
 
-### `POST /api/v1/auth/sso/callback`
-Exchanges a single-use Central Gateway OAuth2 authorization code + PKCE `code_verifier` (`S256`), upserts the local `users` shadow profile, auto-provisions default workspaces if new, and sets the `HttpOnly` `firstlight_session` JWT cookie.
+### `POST /api/v1/auth/login`
+Validates credentials (`username`, `password`, optional `rememberMe`) against Central Gateway `POST /api/v1/auth/login`, upserts the local `users` shadow profile, and sets the `HttpOnly` `firstlight_session` JWT cookie.
 
-**Request Body**
-```json
-{
-  "code": "auth_code_from_gateway",
-  "codeVerifier": "pkce_verifier_string",
-  "redirectUri": "http://localhost:7100/auth/callback"
-}
-```
+### `POST /api/v1/auth/register`
+Registers a new Prism Hub account (`username`, optional `email`, `password`) via Central Gateway `POST /api/v1/auth/register`, syncs the local shadow user, and sets `firstlight_session`.
+
+### `POST /api/v1/auth/google`
+Verifies a Google Identity Services ID token (`credential`) via Central Gateway `POST /api/v1/auth/google` and issues `firstlight_session`.
 
 ### `GET /api/v1/auth/session`
 Returns `{ authenticated: boolean, user: UserProfile | null }`. Never returns `401` so Guest Mode initializes cleanly without console errors.
