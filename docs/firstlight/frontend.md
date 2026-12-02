@@ -38,8 +38,7 @@ Firstlight evokes the quiet clarity of early dawn (*firstlight*) with 4 native *
 ## 3. Core Interactive Components
 
 - **Solar Clock Hero:** Live SVG solar trajectory curve (`05:54 → 17:38`) + rolling-digit clock.
-- **Smart Omnibar:** Type-anywhere focus, instant Bang Chips (`!gh `, `!yt `, `!mdn `, `!ai `), Search Engine anchor popover, Quick Bangs row.
+- **Smart Omnibar:** Type-anywhere focus, instant Bang Chips (`!gh `, `!yt `, `!mdn `, `!ai `), Search Engine anchor popover (`z-30`/`z-50` layered cleanly above widgets), Quick Bangs row.
 - **3 Spotlight Glass Cards:** Subtle 3D physical glass tilt (`±1.3°`, toggleable) + pointer radial border glow: *Tiêu điểm hôm nay*, *Ghi chú nhanh*, *Hệ sinh thái*.
-- **Magnetic Speed Dial Dock:** Parabolic wave magnification, floating tooltips, right-click anchor context menu, and quick add.
-- **Focus Audio & Pomodoro Capsule:** Floating bottom-right `25:00` Pomodoro timer + real **Web Audio API** synthesized soundscapes (*Soft Rain / Morning Wind / Deep Brown Noise* — zero audio file downloads).
-- **Overlays:** `CustomizeDrawer` (`⌘,`), `CommandPalette` (`⌘K`), `ThemeGalleryModal` (`4 Themes`), and `Zen Mode` (`Z`).
+- **Magnetic Speed Dial Dock:** Centered standalone bottom bar (`overflow-visible` preventing tooltip/popover clipping), parabolic wave magnification, floating tooltips, right-click anchor context menu, and quick add popover.
+- **Overlays & Auth:** `AccountDrawer` (User icon in header: inline BFF Login/Register, profile info, Cache-First/Cloud Sync status & manual Cloud Pull), standalone `/login` page, `CustomizeDrawer` (`⌘,`), `CommandPalette` (`⌘K`), and `ThemeGalleryModal` (`4 Themes`).
