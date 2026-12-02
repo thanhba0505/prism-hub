@@ -22,9 +22,9 @@ Support 4 native CSS-variable themes (`html[data-mood="dawn|daylight|dusk|midnig
 - **5-State Luminous `<canvas>` Engine:** Keep all particle arrays, pointer coordinates, and RAF handles strictly inside `useRef` (zero React state updates on `pointermove`).
   - **Move:** Velocity-aligned comet rays + 4-point stars.
   - **Fast Flick:** Directional Meteor Burst.
-  - **Idle (`> 400ms`):** 34 swarm orbiters converge into multi-ring elliptical orbits + filaments.
-  - **Hold (`pointerdown`):** Gravity Vortex spiral + charging energy core + contracting rings.
-  - **Release (`pointerup`):** 360° Supernova Scatter scaled by hold charge + double concentric Zen water-drop ripples.
+  - **Idle (`> 7s`, 2.8s smoothstep glide):** 34 swarm orbiters gradually ease into multi-ring elliptical orbits + soft filaments.
+  - **Hold (`pointerdown` on background):** Gravity Vortex spiral + charging energy core (no rings; blocks text selection while dragging).
+  - **Release (`pointerup`):** Slow, floating 360° Supernova Scatter scaled by hold charge (no ripple rings).
 - **4 Presets (Hotkey `E`):** `Dawn Rays`, `Firefly`, `Constellation`, `Aurora Ribbon`.
 - **Mandatory Discipline:** Auto-sleep RAF when pointer exits and particles fade, soften canvas opacity over `<input>`/`<textarea>`, pause immediately via header Pause/Play (`M`) or `document.hidden`, and respect `prefers-reduced-motion`. Never use continuous idle starfields or scanlines.
 
