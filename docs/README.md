@@ -13,6 +13,7 @@ Centralized architectural specifications, operational playbooks, and engineering
 | [Database & Neon Safety Protocol](shared/database.md)             | Shared PostgreSQL 16 (`127.0.0.1:5432`), local guardrails (`check-local-db.sh`), Neon production migration bans. |
 | [CI/CD & Automated Releases](shared/ci-cd-and-deployment.md)      | Parallel CI jobs, Release Drafter, Vercel Deploy Hooks, live GitHub Deployments, and Slack routing.              |
 | [Testing & Code Quality Standards](shared/testing-and-quality.md) | Strict Zero-`any` TypeScript, ESLint zero-warning policy, lean core-only testing, and React state discipline.    |
+| [Web Push Notification Spec (v1)](shared/web-push.md)             | Per-app VAPID Web Push payload v1, `push_subscriptions` schema, `/api/v1/push/*` API, Service Worker, & backlog. |
 | [AI Agents & Skills Architecture](shared/ai-agents.md)            | Unified `AGENTS.md`, namespaced `.agents/skills/` catalog, and Continuous Knowledge Persistence rules.           |
 
 ---
