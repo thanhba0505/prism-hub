@@ -18,15 +18,16 @@ else
   C_RESET='' C_BOLD='' C_DIM='' C_RED='' C_GREEN='' C_YELLOW='' C_BLUE='' C_MAGENTA='' C_CYAN=''
 fi
 
-ALL_SERVICES=("wonderlab" "central-gateway" "git-pulse")
+ALL_SERVICES=("wonderlab" "central-gateway" "git-pulse" "firstlight")
 
 normalize_service() {
   case "${1:-}" in
     wonderlab) echo "wonderlab" ;;
     central-gateway|gateway) echo "central-gateway" ;;
     git-pulse) echo "git-pulse" ;;
+    firstlight) echo "firstlight" ;;
     *)
-      printf "%b[ERROR]%b Unknown service '%s'. Expected one of: wonderlab, central-gateway (gateway), git-pulse.\n" \
+      printf "%b[ERROR]%b Unknown service '%s'. Expected one of: wonderlab, central-gateway (gateway), git-pulse, firstlight.\n" \
         "$C_RED" "$C_RESET" "${1:-}" >&2
       return 1
       ;;
@@ -52,6 +53,7 @@ service_db_name() {
     wonderlab) echo "wonderlab" ;;
     central-gateway) echo "central_gateway" ;;
     git-pulse) echo "git_pulse" ;;
+    firstlight) echo "firstlight" ;;
   esac
 }
 
@@ -62,6 +64,7 @@ service_ports() {
     wonderlab) echo "4100 4101" ;;
     central-gateway) echo "5100 5101" ;;
     git-pulse) echo "6100 6101" ;;
+    firstlight) echo "7100 7101" ;;
   esac
 }
 
@@ -72,6 +75,7 @@ service_color() {
     wonderlab) echo "$C_BLUE" ;;
     central-gateway) echo "$C_MAGENTA" ;;
     git-pulse) echo "$C_GREEN" ;;
+    firstlight) echo "$C_YELLOW" ;;
   esac
 }
 

@@ -12,3 +12,6 @@ WHERE NOT EXISTS (SELECT FROM pg_database WHERE datname = 'central_gateway')\gex
 
 SELECT 'CREATE DATABASE git_pulse'
 WHERE NOT EXISTS (SELECT FROM pg_database WHERE datname = 'git_pulse')\gexec
+
+SELECT 'CREATE DATABASE firstlight'
+WHERE NOT EXISTS (SELECT FROM pg_database WHERE datname = 'firstlight')\gexec

@@ -11,7 +11,7 @@ C_MAGENTA := \033[1;35m
 C_GREEN   := \033[1;32m
 C_YELLOW  := \033[1;33m
 
-SERVICES := wonderlab central-gateway git-pulse
+SERVICES := wonderlab central-gateway git-pulse firstlight
 GATEWAY_SUBCMDS := install start start-client start-server stop db-generate sync-db migrate seed studio check lint typecheck test build format clean
 
 .PHONY: help init install db-up db-down db-reset sync-db db-generate \
@@ -23,19 +23,19 @@ GATEWAY_SUBCMDS := install start start-client start-server stop db-generate sync
 # ------------------------------------------------------------------------------
 help:
 	@printf "$(C_BOLD)Prism Hub — Unified Ecosystem Orchestration CLI$(C_RESET)\n"
-	@printf "$(C_DIM)Ports: Wonderlab (4100/4101) • Central Gateway (5100/5101) • Git Pulse (6100/6101) • Postgres (5432)$(C_RESET)\n\n"
+	@printf "$(C_DIM)Ports: Wonderlab (4100/4101) • Central Gateway (5100/5101) • Git Pulse (6100/6101) • Firstlight (7100/7101) • Postgres (5432)$(C_RESET)\n\n"
 	@printf "$(C_CYAN)━━━ Global & Shared Infrastructure ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━$(C_RESET)\n"
 	@printf "  $(C_CYAN)%-44s$(C_RESET) %s\n" "make init" "Init submodules on develop, create envs, start DB, install & sync-db"
 	@printf "  $(C_CYAN)%-44s$(C_RESET) %s\n" "make status" "Show Git branch, dirty files, Postgres status & active dev ports"
 	@printf "  $(C_CYAN)%-44s$(C_RESET) %s\n" "make git-sync" "Pull latest origin/develop across all clean submodules"
-	@printf "  $(C_CYAN)%-44s$(C_RESET) %s\n" "make install" "Run pnpm install across all 3 services"
-	@printf "  $(C_CYAN)%-44s$(C_RESET) %s\n" "make db-up | db-down | db-reset" "Manage shared PostgreSQL 16 (wonderlab, central_gateway, git_pulse)"
+	@printf "  $(C_CYAN)%-44s$(C_RESET) %s\n" "make install" "Run pnpm install across all 4 services"
+	@printf "  $(C_CYAN)%-44s$(C_RESET) %s\n" "make db-up | db-down | db-reset" "Manage shared PostgreSQL 16 (wonderlab, central_gateway, git_pulse, firstlight)"
 	@printf "  $(C_CYAN)%-44s$(C_RESET) %s\n" "make sync-db | db-generate" "Generate Prisma clients & deploy local migrations across all services"
-	@printf "  $(C_CYAN)%-44s$(C_RESET) %s\n" "make start" "Start DB + all 6 dev apps concurrently (clients + servers)"
-	@printf "  $(C_CYAN)%-44s$(C_RESET) %s\n" "make start-clients | start-servers" "Start only all 3 Next.js clients OR only all 3 NestJS servers"
-	@printf "  $(C_CYAN)%-44s$(C_RESET) %s\n" "make stop" "Free dev ports (4100/4101, 5100/5101, 6100/6101)"
-	@printf "  $(C_CYAN)%-44s$(C_RESET) %s\n" "make check" "Run verification suite (no build) across Wonderlab, Central Gateway & Git Pulse"
-	@printf "  $(C_CYAN)%-44s$(C_RESET) %s\n" "make lint | typecheck | test | build" "Run verification/build script across all 3 services"
+	@printf "  $(C_CYAN)%-44s$(C_RESET) %s\n" "make start" "Start DB + all 8 dev apps concurrently (clients + servers)"
+	@printf "  $(C_CYAN)%-44s$(C_RESET) %s\n" "make start-clients | start-servers" "Start only all 4 Next.js clients OR only all 4 NestJS servers"
+	@printf "  $(C_CYAN)%-44s$(C_RESET) %s\n" "make stop" "Free dev ports (4100/4101, 5100/5101, 6100/6101, 7100/7101)"
+	@printf "  $(C_CYAN)%-44s$(C_RESET) %s\n" "make check" "Run verification suite (no build) across all 4 services"
+	@printf "  $(C_CYAN)%-44s$(C_RESET) %s\n" "make lint | typecheck | test | build" "Run verification/build script across all 4 services"
 	@printf "  $(C_CYAN)%-44s$(C_RESET) %s\n" "make format | clean" "Format code or remove client/.next & server/dist caches"
 	@printf "\n$(C_BLUE)━━━ Wonderlab (4100 / 4101) ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━$(C_RESET)\n"
 	@printf "  $(C_BLUE)%-44s$(C_RESET) %s\n" "make wonderlab-start" "Start Wonderlab client (4100) + server (4101)"
@@ -60,7 +60,15 @@ help:
 	@printf "  $(C_GREEN)%-44s$(C_RESET) %s\n" "make git-pulse-migrate [NAME=...]" "Create/apply a new Prisma dev migration (local DB only)"
 	@printf "  $(C_GREEN)%-44s$(C_RESET) %s\n" "make git-pulse-seed | -studio | -db-generate" "Seed DB, open Prisma Studio, or regenerate Prisma Client"
 	@printf "  $(C_GREEN)%-44s$(C_RESET) %s\n" "make git-pulse-check" "Run pnpm check (format, lint, typecheck, test) in Git Pulse"
-	@printf "  $(C_GREEN)%-44s$(C_RESET) %s\n\n" "make git-pulse-{install,lint,test,build}" "Also supports: -typecheck, -format, -clean, -stop"
+	@printf "  $(C_GREEN)%-44s$(C_RESET) %s\n" "make git-pulse-{install,lint,test,build}" "Also supports: -typecheck, -format, -clean, -stop"
+	@printf "\n$(C_YELLOW)━━━ Firstlight (7100 / 7101) ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━$(C_RESET)\n"
+	@printf "  $(C_YELLOW)%-44s$(C_RESET) %s\n" "make firstlight-start" "Start Firstlight client (7100) + server (7101)"
+	@printf "  $(C_YELLOW)%-44s$(C_RESET) %s\n" "make firstlight-start-client | -server" "Start only Firstlight client OR server"
+	@printf "  $(C_YELLOW)%-44s$(C_RESET) %s\n" "make firstlight-sync-db" "Generate Prisma client & deploy local migrations (+ initial seed)"
+	@printf "  $(C_YELLOW)%-44s$(C_RESET) %s\n" "make firstlight-migrate [NAME=...]" "Create/apply a new Prisma dev migration (local DB only)"
+	@printf "  $(C_YELLOW)%-44s$(C_RESET) %s\n" "make firstlight-seed | -studio | -db-generate" "Seed DB, open Prisma Studio, or regenerate Prisma Client"
+	@printf "  $(C_YELLOW)%-44s$(C_RESET) %s\n" "make firstlight-check" "Run pnpm check (format, lint, typecheck, test) in Firstlight"
+	@printf "  $(C_YELLOW)%-44s$(C_RESET) %s\n\n" "make firstlight-{install,lint,test,build}" "Also supports: -typecheck, -format, -clean, -stop"
 
 # ------------------------------------------------------------------------------
 # Global Commands

@@ -1,6 +1,6 @@
 # Prism Hub Documentation Index
 
-Centralized architectural specifications, operational playbooks, and engineering standards for the **Prism Hub** ecosystem (**Wonderlab**, **Central Gateway**, and **Git Pulse**).
+Centralized architectural specifications, operational playbooks, and engineering standards for the **Prism Hub** ecosystem (**Wonderlab**, **Central Gateway**, **Git Pulse**, and **Firstlight**).
 
 ---
 
@@ -42,6 +42,13 @@ Centralized architectural specifications, operational playbooks, and engineering
 - [REST API Reference](git-pulse/api-reference.md)
 - [Token Vault & HKDF Cryptographic Security](git-pulse/security.md)
 - [Deployment Architecture & Operations](git-pulse/deployment.md)
+
+### Firstlight (`services/firstlight`)
+
+- [Architecture & Local-First Sync Specification](firstlight/architecture.md)
+- [REST API Reference](firstlight/api-reference.md)
+- [Frontend Engineering & Ambient Zen Standards](firstlight/frontend.md)
+- [Deployment Architecture & Operations](firstlight/deployment.md)
 
 ---
 

@@ -22,6 +22,7 @@
 | **Wonderlab**       | [`thanhba0505/wonderlab`](https://github.com/thanhba0505/wonderlab) (`services/wonderlab`)                   |          `4100` / `4101`           | `wonderlab`                 | [wonderlab.io.vn](https://wonderlab.io.vn)                                     |
 | **Central Gateway** | [`thanhba0505/central-gateway`](https://github.com/thanhba0505/central-gateway) (`services/central-gateway`) |          `5100` / `5101`           | `central_gateway`           | [central-gateway-client.vercel.app](https://central-gateway-client.vercel.app) |
 | **Git Pulse**       | [`thanhba0505/git-pulse`](https://github.com/thanhba0505/git-pulse) (`services/git-pulse`)                   |          `6100` / `6101`           | `git_pulse`                 | [git-pulse-app.vercel.app](https://git-pulse-app.vercel.app)                   |
+| **Firstlight**      | [`thanhba0505/firstlight`](https://github.com/thanhba0505/firstlight) (`services/firstlight`)                |          `7100` / `7101`           | `firstlight`                | Local / Vercel Preview                                                         |
 
 ---
 
@@ -40,11 +41,13 @@ prism-hub/
 │   ├── shared/                 # Architecture, dev cookbook, DB safety, CI/CD, testing, AI agents
 │   ├── wonderlab/              # Wonderlab specs & ADRs (0001..0019)
 │   ├── central-gateway/        # Central Gateway specs, API contracts & Slack Block Kit routing
-│   └── git-pulse/              # Git Pulse specs, API contracts & HKDF token vault security
+│   ├── git-pulse/              # Git Pulse specs, API contracts & HKDF token vault security
+│   └── firstlight/             # Firstlight Ambient Zen architecture, FX & local-first sync specs
 └── services/                   # Git submodules tracking origin/develop of each sub-repository
     ├── wonderlab/
     ├── central-gateway/
-    └── git-pulse/
+    ├── git-pulse/
+    └── firstlight/
 ```
 
 ---
@@ -76,6 +79,7 @@ make start
   - `make wonderlab-start` / `make wonderlab-start-client` / `make wonderlab-sync-db` / `make wonderlab-migrate`
   - `make central-gateway-start` (or `make gateway-start`) / `make gateway-sync-db` / `make gateway-check`
   - `make git-pulse-start` / `make git-pulse-sync-db` / `make git-pulse-migrate` / `make git-pulse-check`
+  - `make firstlight-start` / `make firstlight-sync-db` / `make firstlight-migrate` / `make firstlight-check`
 
 ---
 

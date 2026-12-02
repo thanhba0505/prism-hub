@@ -10,3 +10,7 @@
 	path = services/git-pulse
 	url = git@github.com:thanhba0505/git-pulse.git
 	branch = develop
+[submodule "services/firstlight"]
+	path = services/firstlight
+	url = git@github.com:thanhba0505/firstlight.git
+	branch = develop

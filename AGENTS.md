@@ -1,6 +1,6 @@
 # AGENTS.md — Prism Hub Unified AI Coding Guidelines
 
-Authoritative engineering rulebook for AI coding assistants operating anywhere in the **Prism Hub** ecosystem (`services/wonderlab`, `services/central-gateway`, and `services/git-pulse`).
+Authoritative engineering rulebook for AI coding assistants operating anywhere in the **Prism Hub** ecosystem (`services/wonderlab`, `services/central-gateway`, `services/git-pulse`, and `services/firstlight`).
 
 > [!CRITICAL]
 >
@@ -11,7 +11,8 @@ Authoritative engineering rulebook for AI coding assistants operating anywhere i
 >    - **Wonderlab**: Client `http://localhost:4100` | Server `http://localhost:4101` (`/api/v1`)
 >    - **Central Gateway**: Client `http://localhost:5100` | Server `http://localhost:5101` (`/api/v1`)
 >    - **Git Pulse**: Client `http://localhost:6100` | Server `http://localhost:6101` (`/api/v1`)
->    - **Database**: Shared PostgreSQL 16 on `127.0.0.1:5432` (`wonderlab`, `central_gateway`, `git_pulse`)
+>    - **Firstlight**: Client `http://localhost:7100` | Server `http://localhost:7101` (`/api/v1`)
+>    - **Database**: Shared PostgreSQL 16 on `127.0.0.1:5432` (`wonderlab`, `central_gateway`, `git_pulse`, `firstlight`)
 > 3. **Sub-Repo Trunk-Based Execution Workflow**:
 >    ```bash
 >    cd services/<service>
@@ -31,7 +32,7 @@ Authoritative engineering rulebook for AI coding assistants operating anywhere i
 - **Runtime & Package Manager**: Node `v24.x` (`.nvmrc`), `pnpm@12.11.2`. Never use `npm` or `yarn`.
 - **Makefile Orchestration**:
   - **Global (Unprefixed)**: `make init`, `make start`, `make db-up`, `make sync-db`, `make check`, `make status`, `make git-sync`, `make stop`, `make clean`.
-  - **Per-Service (`<svc>-*`)**: `make wonderlab-*`, `make central-gateway-*` (short alias `make gateway-*`), `make git-pulse-*` (e.g. `make wonderlab-sync-db`, `make gateway-start`, `make git-pulse-migrate NAME=...`).
+  - **Per-Service (`<svc>-*`)**: `make wonderlab-*`, `make central-gateway-*` (short alias `make gateway-*`), `make git-pulse-*`, `make firstlight-*` (e.g. `make wonderlab-sync-db`, `make gateway-start`, `make git-pulse-migrate NAME=...`, `make firstlight-start`).
 - **Consolidated Documentation**: Never re-create `docs/`, `AGENTS.md`, `CONTRIBUTING.md`, `.agents/`, or `docker-compose.yml` inside `services/<service>/`; child repositories maintain only `README.md` pointing back here.
 
 ---
@@ -137,7 +138,20 @@ Refer to [`.agents/skills/gitpulse-frontend-design/SKILL.md`](.agents/skills/git
 
 ---
 
-## 8. Non-Negotiable Agent Rules & Knowledge Persistence
+## 8. Service Scope: `services/firstlight/`
+
+Refer to [`.agents/skills/firstlight-frontend-design/SKILL.md`](.agents/skills/firstlight-frontend-design/SKILL.md) and [`docs/firstlight/`](docs/firstlight/architecture.md).
+
+- **Role**: Customizable **Ambient Zen** personal browser startpage (`http://localhost:7100`, API `http://localhost:7101/api/v1`, PostgreSQL `firstlight`).
+- **Local-First `< 100ms` Paint + Cloud Sync**: Renders instantaneously from safe `localStorage` (`firstlight:state:v1` with in-memory fallback) in Guest Mode without loading spinners; upgrades seamlessly to PostgreSQL transactional sync (`GET /api/v1/startpage`, `PUT /api/v1/startpage/sync`) via **Central Gateway OAuth2 PKCE (`S256`)** SSO (`firstlight_session` `HttpOnly` cookie, `GET /api/v1/auth/session` never-401).
+- **UI Standard ("Ambient Zen")**:
+  - 4 Circadian themes (`dawn`, `daylight`, `dusk`, `midnight`) with View Transitions API circular reveal and optional auto-circadian switching.
+  - `HorizonLightField` v2 boosted inverse-parallax backdrop + cursor-revealed concentric horizon arcs + 60fps 5-state Luminous Ray & Swarm `<canvas>` engine (`rays`, `firefly`, `constellation`, `aurora`) with automatic idle-sleep, Pause (`M`), input opacity softening (`0.35`), and `prefers-reduced-motion` compliance. All physics/RAF/audio handles strictly live in `useRef`.
+  - Centered Smart Omnibar with search bangs (`!gh`, `!ai`, `!mdn`, `!yt`, `!g`, `!ddg`), Solar Trajectory Arc + Clock hero, 3D-tilt glass widget cards (`Daily Focus`, `Quick Scratchpad`, `Prism Hub`), Floating Magnetic Speed Dial Dock with right-click context menu & inline add (zero `window.prompt()`/`window.alert()`), Pomodoro 25:00 + Web Audio focus soundscapes, Command Palette (`⌘K`), Customize Drawer (`⌘,`), 4-Theme Gallery, and Zen Mode (`Z`).
+
+---
+
+## 9. Non-Negotiable Agent Rules & Knowledge Persistence
 
 1. **Read Before Writing**: Inspect target files and specs before editing.
 2. **No Fake Completions**: Never claim completion without executing verification (`pnpm check` / `make <svc>-check` / script tests) and observing outputs.
