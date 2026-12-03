@@ -11,7 +11,7 @@ Applies to `services/firstlight/client/`. Brand name is strictly **`Firstlight`*
 
 Support 4 native CSS-variable themes (`html[data-mood="dawn|daylight|dusk|midnight"]`) switched via View Transitions API circular reveal (`document.startViewTransition` with graceful fallback):
 - **Dawn (`dawn`, Default):** `#0E1626 → #0B111B → #070C14`, Warm Amber (`#FBBF24`), Horizon Sky (`#38BDF8`), Glass `rgba(19, 28, 43, 0.72)`.
-- **Daylight (`daylight` — Soft Sage):** `#DDE4DC → #D3DCD3 → #C8D3C9`, Deep Forest Ink (`#16241C`), Warm Ochre (`#B46210`), Teal (`#0F766E`), Glass `rgba(234, 240, 234, 0.78)`.
+- **Daylight (`daylight` — Oceanic Teal Dark):** `#163035 → #10252A → #0B1B1F`, Mint-White Ink (`#F0FDFA`), Turquoise (`#2DD4BF`), Warm Sand (`#FCD34D`), Glass `rgba(21, 47, 53, 0.76)`.
 - **Golden Dusk (`dusk`):** Indigo Twilight (`#1E1530 → #131123 → #0B0B16`), Sunset Terracotta (`#FB923C`), Lavender (`#C084FC`).
 - **Midnight (`midnight`):** Deep Obsidian (`#090E17 → #060910 → #04060A`), Moonlight Sky (`#7DD3FC`).
 - **Typography:** `Plus Jakarta Sans` (Clock Hero `Light`, Headings `SemiBold`), `Be Vietnam Pro` (`Regular`/`Medium`/`SemiBold`, full Vietnamese support), `JetBrains Mono` (`tabular-nums` for clock, keycaps, bangs). Strictly enforce min font size `>= 12px` (`text-xs`).
