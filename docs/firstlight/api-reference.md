@@ -69,7 +69,7 @@ Atomically persists the full startpage snapshot (`config`, `workspaces`, `bookma
 - `searchEngine`: `'Google' | 'Perplexity' | 'GitHub' | 'DuckDuckGo'`
 - `activeWorkspaceSlug`: `string`
 - `scratchpad`: `string`
-- `widgetVisibility`: `{ solar, tilt, focus, notes, eco, grain, weather, locale?, clockFormat?, showSeconds?, showQuickBangs?, weatherLocation?, customBangs? }`
+- `widgetVisibility`: `{ solar, tilt, focus, notes, eco, grain, weather, locale?, clockFormat?, showSeconds?, showQuickBangs?, openInNewTab?, weatherLocation?, customBangs? }`
 - `workspaces`: `Array<{ slug, name, bookmarks[], focusTasks[] }>`
 
 ---
