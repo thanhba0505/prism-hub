@@ -38,4 +38,4 @@ Support 4 native CSS-variable themes (`html[data-mood="dawn|daylight|dusk|midnig
   - `SmartOmnibar`: Type-anywhere capture, live Bang Chips (`!gh`, `!yt`, `!mdn`, `!ai`), anchor Engine Popover (`relative z-30` wrapper + `z-50` dropdown above `AmbientWidgetsGrid` `z-10`).
   - `AmbientWidgetsGrid`: 3 specular glass cards (`Daily Focus`, `Quick Scratchpad`, `Prism Hub`) with toggleable 3D micro-tilt (`±1.3°`) and radial spotlight border.
   - `FloatingDock`: Centered bottom dock (`flex-wrap justify-center overflow-visible` so hover tooltips and popovers are never clipped), parabolic magnetic wave, right-click context popover, inline Add Bookmark form, zero `window.prompt()`/`alert()`/`confirm()`.
-  - Keyboard shortcuts: `F` or `/` focus omnibar, `⌘K` Command Palette, `⌘,` Customize Drawer, `T` cycle theme, `E` cycle mouse FX preset, `M` pause/play motion.
+  - Keyboard shortcuts: `F` or `/` focus omnibar (`F` hint badge shown on SmartOmnibar), `⌘,` Customize Drawer, `T` cycle theme, `E` cycle mouse FX preset, `M` pause/play motion.

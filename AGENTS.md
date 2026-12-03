@@ -151,7 +151,7 @@ Refer to [`.agents/skills/firstlight-frontend-design/SKILL.md`](.agents/skills/f
 - **UI Standard ("Ambient Zen")**:
   - 4 Circadian themes (`dawn`, `daylight`, `dusk`, `midnight`) with View Transitions API circular reveal and optional auto-circadian switching.
   - `HorizonLightField` v2 boosted inverse-parallax backdrop + cursor-revealed concentric horizon arcs + 60fps 5-state Luminous Ray & Swarm `<canvas>` engine (`rays`, `firefly`, `constellation`, `aurora`) with automatic idle-sleep, Pause (`M`), input opacity softening (`0.35`), and `prefers-reduced-motion` compliance. All physics/RAF handles strictly live in `useRef`.
-  - Centered Smart Omnibar (`z-30` with non-clipping Search Engine dropdown `z-50` & bangs `!gh`, `!ai`, `!mdn`, `!yt`, `!g`, `!ddg`), Solar Trajectory Arc + Clock hero, 3D-tilt glass widget cards (`Daily Focus`, `Quick Scratchpad`, `Prism Hub`), clean centered Floating Magnetic Speed Dial Dock (`overflow-visible`, non-clipping tooltips & right-click context/add popovers, zero `window.prompt()`/`window.alert()`), Command Palette (`⌘K`), Customize Drawer (`⌘,`), Account Drawer + `/login` page, and 4-Theme Gallery.
+  - Centered Smart Omnibar (`z-30` with equal-width `136px` non-clipping Search Engine dropdown `z-50`, `F` focus shortcut badge, & bangs `!gh`, `!ai`, `!mdn`, `!yt`, `!g`, `!ddg` supporting empty-Enter homepage open), Solar Trajectory Arc + Clock hero, 3D-tilt glass widget cards (`Daily Focus`, `Quick Scratchpad`, `Prism Hub`), clean centered Floating Magnetic Speed Dial Dock (`overflow-visible`, non-clipping tooltips & right-click context/add popovers, zero `window.prompt()`/`window.alert()`), Customize Drawer (`⌘,`), Account Drawer + `/login` page, and 4-Theme Gallery.
 
 ---
 
