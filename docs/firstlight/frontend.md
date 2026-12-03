@@ -9,7 +9,7 @@ Authoritative UI/UX specification for `services/firstlight/client/`. Also mirror
 Firstlight evokes the quiet clarity of early dawn (*firstlight*) with 4 native **Circadian Atmosphere Themes** switched via the **View Transitions API** circular reveal (`document.startViewTransition`):
 
 1. **Dawn (`dawn`, Default):** Deep midnight slate (`#0E1626 → #0B111B → #070C14`), warm amber horizon glow (`#FBBF24`), horizon sky mist (`#38BDF8`), frosted glass (`rgba(19, 28, 43, 0.72)`).
-2. **Daylight (`daylight`):** Warm sunlit alabaster paper (`#FBF7EE → #F6F4EF → #EEF1F7`), frosted white glass (`rgba(255, 255, 255, 0.84)`), deep slate ink (`#0F172A`), morning amber accent (`#D97706`).
+2. **Daylight (`daylight` — Soft Sage):** Low-glare sage mist (`#DDE4DC → #D3DCD3 → #C8D3C9`), frosted sage glass (`rgba(234, 240, 234, 0.78)`), deep forest ink (`#16241C`), warm ochre accent (`#B46210`), teal secondary (`#0F766E`).
 3. **Golden Dusk (`dusk`):** Indigo twilight (`#1E1530 → #131123 → #0B0B16`), warm terracotta sunset glow (`#FB923C`) + lavender highlight (`#C084FC`).
 4. **Midnight (`midnight`):** Ultra-low-glare obsidian (`#090E17 → #060910 → #04060A`), cool moonlight ice-blue accent (`#7DD3FC`).
 

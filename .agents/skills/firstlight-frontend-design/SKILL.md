@@ -11,7 +11,7 @@ Applies to `services/firstlight/client/`. Brand name is strictly **`Firstlight`*
 
 Support 4 native CSS-variable themes (`html[data-mood="dawn|daylight|dusk|midnight"]`) switched via View Transitions API circular reveal (`document.startViewTransition` with graceful fallback):
 - **Dawn (`dawn`, Default):** `#0E1626 → #0B111B → #070C14`, Warm Amber (`#FBBF24`), Horizon Sky (`#38BDF8`), Glass `rgba(19, 28, 43, 0.72)`.
-- **Daylight (`daylight`):** Warm Alabaster Paper (`#FBF7EE → #F6F4EF → #EEF1F7`), Deep Ink (`#0F172A`), Morning Amber (`#D97706`), Glass `rgba(255, 255, 255, 0.84)`.
+- **Daylight (`daylight` — Soft Sage):** `#DDE4DC → #D3DCD3 → #C8D3C9`, Deep Forest Ink (`#16241C`), Warm Ochre (`#B46210`), Teal (`#0F766E`), Glass `rgba(234, 240, 234, 0.78)`.
 - **Golden Dusk (`dusk`):** Indigo Twilight (`#1E1530 → #131123 → #0B0B16`), Sunset Terracotta (`#FB923C`), Lavender (`#C084FC`).
 - **Midnight (`midnight`):** Deep Obsidian (`#090E17 → #060910 → #04060A`), Moonlight Sky (`#7DD3FC`).
 - **Typography:** `Plus Jakarta Sans` (Clock Hero `Light`, Headings `SemiBold`), `Be Vietnam Pro` (`Regular`/`Medium`/`SemiBold`, full Vietnamese support), `JetBrains Mono` (`tabular-nums` for clock, keycaps, bangs). Strictly enforce min font size `>= 12px` (`text-xs`).
