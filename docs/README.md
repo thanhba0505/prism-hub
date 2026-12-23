@@ -1,6 +1,6 @@
 # Prism Hub Documentation Index
 
-Centralized architectural specifications, operational playbooks, and engineering standards for the **Prism Hub** ecosystem (**Wonderlab**, **Central Gateway**, **Git Pulse**, and **Firstlight**).
+Centralized architectural specifications, operational playbooks, and engineering standards for the **Prism Hub** ecosystem (**Central Gateway** and **Firstlight**).
 
 ---
 
@@ -20,28 +20,12 @@ Centralized architectural specifications, operational playbooks, and engineering
 
 ## 2. Service Documentation
 
-### Wonderlab (`services/wonderlab`)
-
-- [Architecture Overview](wonderlab/architecture.md)
-- [Frontend Engineering & UI Standards](wonderlab/frontend.md)
-- [Backend Architecture & S2S Proxy](wonderlab/backend.md)
-- [Environment Variables](wonderlab/environment.md)
-- [Deployment Architecture (Vercel & Neon)](wonderlab/deployment.md)
-- [Architecture Decision Records (`0001`–`0019`)](wonderlab/decisions/)
-
 ### Central Gateway (`services/central-gateway`)
 
 - [Architecture & Notification Broker](central-gateway/architecture.md)
 - [REST API Reference (Notifications & OAuth2/IAM)](central-gateway/api-reference.md)
 - [Slack App Setup & Block Kit Routing](central-gateway/slack-integration.md)
 - [Deployment Architecture & Verification](central-gateway/deployment.md)
-
-### Git Pulse (`services/git-pulse`)
-
-- [Architecture & Dual-Engine AI](git-pulse/architecture.md)
-- [REST API Reference](git-pulse/api-reference.md)
-- [Token Vault & HKDF Cryptographic Security](git-pulse/security.md)
-- [Deployment Architecture & Operations](git-pulse/deployment.md)
 
 ### Firstlight (`services/firstlight`)
 

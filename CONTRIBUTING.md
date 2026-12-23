@@ -1,6 +1,6 @@
 # Contributing to Prism Hub Ecosystem
 
-Welcome to **Prism Hub** — the unified workspace, documentation center, and orchestration hub for **Wonderlab**, **Central Gateway**, and **Git Pulse**.
+Welcome to **Prism Hub** — the unified workspace, documentation center, and orchestration hub for **Central Gateway** and **Firstlight**.
 
 ---
 
@@ -16,13 +16,13 @@ All commits across `prism-hub` and its sub-repositories (`services/*`) must be w
 - `refactor: <description>`: Code restructuring without behavior changes
 - `ci: <description>`: CI/CD workflows and deployment verification scripts
 
-_Example_: `feat(git-pulse): group activity scanner cards by task and personal org`
+_Example_: `feat(firstlight): add circadian auto-switch toggle to customize drawer`
 
 ---
 
 ## 2. Trunk-Based Development Workflow
 
-Each service repository under `services/` (`wonderlab`, `central-gateway`, `git-pulse`) uses a trunk-based workflow targeting `develop` (`main` is reserved strictly for automated production releases):
+Each service repository under `services/` (`central-gateway`, `firstlight`) uses a trunk-based workflow targeting `develop` (`main` is reserved strictly for automated production releases):
 
 1. **Create a Task Branch off `origin/develop`**:
    ```bash

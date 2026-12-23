@@ -4,10 +4,10 @@
 
 ## 1. Dual-Environment Strategy
 
-| Environment             | Engine                                                               | Endpoint / Topology                                                                                              | Migration Mechanism                                                                 |
-| :---------------------- | :------------------------------------------------------------------- | :--------------------------------------------------------------------------------------------------------------- | :---------------------------------------------------------------------------------- |
-| **Local Development**   | PostgreSQL 16 (Docker `prism-hub-postgres` or native macOS Postgres) | Single instance on loopback `127.0.0.1:5432` hosting 3 isolated DBs: `wonderlab`, `central_gateway`, `git_pulse` | `make <svc>-sync-db` or `make <svc>-migrate` guarded by `scripts/check-local-db.sh` |
-| **Production (Vercel)** | Neon Serverless Lakebase PostgreSQL 16 (`us-west-2` AWS Oregon)      | Dedicated database / branch per service with PgBouncer connection pooling (`sslmode=require`)                    | Executed automatically during Release build hooks via `prisma migrate deploy`       |
+| Environment             | Engine                                                               | Endpoint / Topology                                                                                | Migration Mechanism                                                                 |
+| :---------------------- | :------------------------------------------------------------------- | :------------------------------------------------------------------------------------------------- | :---------------------------------------------------------------------------------- |
+| **Local Development**   | PostgreSQL 16 (Docker `prism-hub-postgres` or native macOS Postgres) | Single instance on loopback `127.0.0.1:5432` hosting 2 isolated DBs: `central_gateway`, `firstlight` | `make <svc>-sync-db` or `make <svc>-migrate` guarded by `scripts/check-local-db.sh` |
+| **Production (Vercel)** | Neon Serverless Lakebase PostgreSQL 16 (`us-west-2` AWS Oregon)      | Dedicated database / branch per service with PgBouncer connection pooling (`sslmode=require`)      | Executed automatically during Release build hooks via `prisma migrate deploy`       |
 
 All schema definitions, migrations, and seeds use **Prisma ORM (v6.19.x)** inside `services/<service>/server/prisma/`.
 
@@ -18,20 +18,17 @@ All schema definitions, migrations, and seeds use **Prisma ORM (v6.19.x)** insid
 Previously each service shipped its own `docker-compose.yml` mapped to `127.0.0.1:5432:5432`, preventing simultaneous local startup. **Prism Hub** replaces those conflicting definitions with one central configuration:
 
 - [`docker-compose.yml`](../../docker-compose.yml): Spins up `prism-hub-postgres` (`postgres:16-alpine`) bound strictly to `127.0.0.1:5432`, persisted in `prism_hub_postgres_data`.
-- [`docker/postgres/init-databases.sql`](../../docker/postgres/init-databases.sql): Idempotently creates `wonderlab`, `central_gateway`, and `git_pulse`.
-- [`scripts/db-up.sh`](../../scripts/db-up.sh): Smart detection — if native local PostgreSQL (such as Homebrew Postgres on macOS) is already accepting connections on `127.0.0.1:5432`, it skips starting Docker and directly ensures all 3 databases exist; otherwise it boots `prism-hub-postgres` via Docker Compose and waits for health readiness.
+- [`docker/postgres/init-databases.sql`](../../docker/postgres/init-databases.sql): Idempotently creates `central_gateway` and `firstlight`.
+- [`scripts/db-up.sh`](../../scripts/db-up.sh): Smart detection — if native local PostgreSQL (such as Homebrew Postgres on macOS) is already accepting connections on `127.0.0.1:5432`, it skips starting Docker and directly ensures both databases exist; otherwise it boots `prism-hub-postgres` via Docker Compose and waits for health readiness.
 
 ### Default Local Connection Strings
 
 ```dotenv
-# Wonderlab
-DATABASE_URL=postgresql://postgres:postgres@127.0.0.1:5432/wonderlab?schema=public
-
 # Central Gateway
 DATABASE_URL=postgresql://postgres:postgres@127.0.0.1:5432/central_gateway?schema=public
 
-# Git Pulse
-DATABASE_URL=postgresql://postgres:postgres@127.0.0.1:5432/git_pulse?schema=public
+# Firstlight
+DATABASE_URL=postgresql://postgres:postgres@127.0.0.1:5432/firstlight?schema=public
 ```
 
 ---
@@ -41,7 +38,7 @@ DATABASE_URL=postgresql://postgres:postgres@127.0.0.1:5432/git_pulse?schema=publ
 > [!CAUTION]
 > **STRICTLY FORBID running manual or ad-hoc `prisma migrate deploy`, `prisma db push`, `prisma migrate dev`, or `prisma db seed` against any remote Neon / production database from a developer terminal or AI session.**
 
-Every DB-mutating Makefile command (`sync-db`, `migrate`, `seed`, `studio`, `db-reset`, `wonderlab-test-e2e`) first executes [`scripts/check-local-db.sh`](../../scripts/check-local-db.sh), which resolves `DATABASE_URL` across `.env` / `.env.local` and **aborts immediately** with a non-zero exit code if the hostname is anything other than `127.0.0.1`, `localhost`, or `::1`.
+Every DB-mutating Makefile command (`sync-db`, `migrate`, `seed`, `studio`, `db-reset`) first executes [`scripts/check-local-db.sh`](../../scripts/check-local-db.sh), which resolves `DATABASE_URL` across `.env` / `.env.local` and **aborts immediately** with a non-zero exit code if the hostname is anything other than `127.0.0.1`, `localhost`, or `::1`.
 
 ---
 

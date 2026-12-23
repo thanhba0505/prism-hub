@@ -26,38 +26,38 @@ make init
 `make init` automatically performs all setup stages:
 
 1. Verifies Node.js, `pnpm`, and Git prerequisites.
-2. Runs `git submodule update --init --recursive` and attaches all submodules (`wonderlab`, `central-gateway`, `git-pulse`) to branch `develop`.
+2. Runs `git submodule update --init --recursive` and attaches both submodules (`central-gateway`, `firstlight`) to branch `develop`.
 3. Copies missing `.env.local` templates from `.env.example` without overwriting existing env files.
-4. Ensures PostgreSQL is listening on `127.0.0.1:5432` and creates all 3 databases (`wonderlab`, `central_gateway`, `git_pulse`).
-5. Installs workspace dependencies (`pnpm install`) and runs initial local database sync across all 3 services.
+4. Ensures PostgreSQL is listening on `127.0.0.1:5432` and creates both databases (`central_gateway`, `firstlight`).
+5. Installs workspace dependencies (`pnpm install`) and runs initial local database sync across both services.
 
 ---
 
 ## 3. Makefile Command Reference
 
-- **Unprefixed commands** (`make <cmd>`) manage shared infrastructure or execute across **all 3 services**.
-- **Prefixed commands** (`make <service>-<cmd>`) target only `<service>` (`wonderlab`, `central-gateway`, `git-pulse`), with **`gateway-*`** available as a short alias for `central-gateway-*`.
+- **Unprefixed commands** (`make <cmd>`) manage shared infrastructure or execute across **both services**.
+- **Prefixed commands** (`make <service>-<cmd>`) target only `<service>` (`central-gateway`, `firstlight`), with **`gateway-*`** available as a short alias for `central-gateway-*`.
 
 ### Global Commands
 
 | Command                                                 | Action                                                                                         |
 | :------------------------------------------------------ | :--------------------------------------------------------------------------------------------- |
-| `make help`                                             | Show color-grouped CLI menu (`Wonderlab` Blue, `Central Gateway` Magenta, `Git Pulse` Green)   |
+| `make help`                                             | Show color-grouped CLI menu (`Central Gateway` Magenta, `Firstlight` Yellow)                   |
 | `make init`                                             | Full first-time workspace initialization                                                       |
-| `make status`                                           | Check PostgreSQL connectivity, submodule Git branches/dirtiness, and live ports (`4100..6101`) |
+| `make status`                                           | Check PostgreSQL connectivity, submodule Git branches/dirtiness, and live ports (`5100..7101`) |
 | `make git-sync`                                         | Pull latest `origin/develop` cleanly across all clean submodules                               |
-| `make install`                                          | Install dependencies for all 3 monorepos                                                       |
+| `make install`                                          | Install dependencies for both monorepos                                                        |
 | `make db-up` / `make db-down`                           | Start shared PostgreSQL (`127.0.0.1:5432`) or stop Docker Postgres container                   |
-| `make db-reset`                                         | Interactive-confirmation local-only DB reset across all 3 databases                            |
-| `make sync-db` / `make db-generate`                     | Sync local Prisma clients & migrations (or regenerate Prisma clients) across all 3 services    |
-| `make start`                                            | Start DB + all 6 dev apps concurrently (`Ctrl+C` stops all child processes cleanly)            |
-| `make start-clients` / `make start-servers`             | Start only all 3 Next.js frontends OR only all 3 NestJS backends                               |
-| `make stop`                                             | Terminate listeners occupying dev ports `4100,4101,5100,5101,6100,6101`                        |
-| `make check`                                            | Execute `pnpm check` (format, lint, typecheck, tests — excluding build) across all 3 repos     |
-| `make lint` / `typecheck` / `test` / `build` / `format` | Run target script across all 3 repositories                                                    |
-| `make clean`                                            | Delete `client/.next` and `server/dist` caches across all 3 repositories                       |
+| `make db-reset`                                         | Interactive-confirmation local-only DB reset across both databases                             |
+| `make sync-db` / `make db-generate`                     | Sync local Prisma clients & migrations (or regenerate Prisma clients) across both services     |
+| `make start`                                            | Start DB + all 4 dev apps concurrently (`Ctrl+C` stops all child processes cleanly)            |
+| `make start-clients` / `make start-servers`             | Start only both Next.js frontends OR only both NestJS backends                                 |
+| `make stop`                                             | Terminate listeners occupying dev ports `5100,5101,7100,7101`                                  |
+| `make check`                                            | Execute `pnpm check` (format, lint, typecheck, tests — excluding build) across both repos      |
+| `make lint` / `typecheck` / `test` / `build` / `format` | Run target script across both repositories                                                     |
+| `make clean`                                            | Delete `client/.next` and `server/dist` caches across both repositories                        |
 
-### Per-Service Commands (`<svc>` = `wonderlab` | `central-gateway` | `gateway` | `git-pulse`)
+### Per-Service Commands (`<svc>` = `central-gateway` | `gateway` | `firstlight`)
 
 | Command                                                                             | Action                                                                                           |
 | :---------------------------------------------------------------------------------- | :----------------------------------------------------------------------------------------------- |
@@ -68,8 +68,7 @@ make init
 | `make <svc>-migrate [NAME=...]`                                                     | Verify local DB -> run `prisma migrate dev` after editing `schema.prisma`                        |
 | `make <svc>-seed` / `<svc>-studio`                                                  | Verify local DB -> run `db:seed` or open Prisma Studio                                           |
 | `make <svc>-db-generate`                                                            | Regenerate Prisma Client without touching the database                                           |
-| `make <svc>-check`                                                                  | Run verification suite (`format:check`, `lint`, `typecheck`, `test`, [`test:e2e`] — no build)  |
-| `make <svc>-test-e2e`                                                               | (`wonderlab` only) Verify local DB + execute Supertest E2E suite                                 |
+| `make <svc>-check`                                                                  | Run verification suite (`format:check`, `lint`, `typecheck`, `test` — no build)                  |
 | `make <svc>-lint` / `typecheck` / `test` / `build` / `format` / `install` / `clean` | Run targeted maintenance or build checks inside `services/<svc>`                                 |
 
 ---

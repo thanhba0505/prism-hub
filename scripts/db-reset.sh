@@ -9,7 +9,7 @@ for svc in "${ALL_SERVICES[@]}"; do
   "$SCRIPT_DIR/check-local-db.sh" "$svc"
 done
 
-printf "%b[WARNING]%b This will DROP and RECREATE local databases: wonderlab, central_gateway, git_pulse!\n" \
+printf "%b[WARNING]%b This will DROP and RECREATE local databases: central_gateway, firstlight!\n" \
   "$C_YELLOW" "$C_RESET"
 read -r -p "Type 'reset-local-db' to confirm: " confirm
 if [[ "$confirm" != "reset-local-db" ]]; then
@@ -21,7 +21,7 @@ PG_HOST="127.0.0.1"
 PG_PORT="${POSTGRES_PORT:-5432}"
 PG_USER="${POSTGRES_USER:-postgres}"
 
-for db in wonderlab central_gateway git_pulse; do
+for db in central_gateway firstlight; do
   psql -h "$PG_HOST" -p "$PG_PORT" -U "$PG_USER" -d postgres -c \
     "SELECT pg_terminate_backend(pid) FROM pg_stat_activity WHERE datname = '$db' AND pid <> pg_backend_pid();" >/dev/null
   psql -h "$PG_HOST" -p "$PG_PORT" -U "$PG_USER" -d postgres -c "DROP DATABASE IF EXISTS \"$db\";" >/dev/null

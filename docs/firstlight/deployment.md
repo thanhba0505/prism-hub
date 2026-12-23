@@ -50,8 +50,6 @@ make firstlight-start
 | `NEXT_PUBLIC_API_URL` | Firstlight NestJS API base URL | `http://localhost:7101/api/v1` |
 | `NEXT_PUBLIC_GATEWAY_URL` | Central Gateway frontend URL for SSO redirect | `http://localhost:5100` |
 | `NEXT_PUBLIC_GATEWAY_CLIENT_ID` | OAuth2 client ID for PKCE authorize request | `firstlight` |
-| `NEXT_PUBLIC_WONDERLAB_URL` | Wonderlab web URL for Ecosystem card | `http://localhost:4100` |
-| `NEXT_PUBLIC_GITPULSE_URL` | Git Pulse web URL for Ecosystem card | `http://localhost:6100` |
 
 ### GitHub Repository Secrets (`thanhba0505/firstlight`)
 - `GATEWAY_URL`: `https://central-gateway-server.vercel.app/api/v1`

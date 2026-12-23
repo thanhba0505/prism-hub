@@ -23,7 +23,7 @@ is_pg_ready() {
 }
 
 ensure_databases() {
-  local dbs=("wonderlab" "central_gateway" "git_pulse" "firstlight")
+  local dbs=("central_gateway" "firstlight")
   if command -v psql >/dev/null 2>&1; then
     for db in "${dbs[@]}"; do
       local exists
@@ -77,5 +77,5 @@ while ! is_pg_ready; do
 done
 
 ensure_databases
-printf "%b[DB READY]%b Shared PostgreSQL ready at %s:%s (wonderlab, central_gateway, git_pulse, firstlight)\n" \
+printf "%b[DB READY]%b Shared PostgreSQL ready at %s:%s (central_gateway, firstlight)\n" \
   "$C_GREEN" "$C_RESET" "$PG_HOST" "$PG_PORT"

@@ -20,7 +20,7 @@ Content-Type: application/json
 - **Payload Schema**:
   ```typescript
   interface SendDeployNotificationDto {
-    project: string; // e.g. "wonderlab", "central-gateway"
+    project: string; // e.g. "firstlight", "central-gateway"
     status: 'STARTED' | 'SUCCESS' | 'FAIL';
     version: string; // e.g. "0.16.0"
     commit: string; // SHA hash
@@ -84,7 +84,7 @@ Content-Type: application/json
 ### 1.4 Community Feedback & Moderation
 
 - **Endpoint**: `POST /api/v1/notifications/slack/community`
-- **Description**: Dispatches user simulation proposals or comments to `#wonderlab-feedback` / `#wonderlab-comments`.
+- **Description**: Dispatches community feedback or comment notifications to configured Slack channels.
 - **Payload Schema**:
   ```typescript
   interface SendCommunityNotificationDto {

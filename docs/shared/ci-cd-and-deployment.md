@@ -1,6 +1,6 @@
 # CI/CD & Automated Production Releases
 
-All three Prism Hub sub-repositories (`wonderlab`, `central-gateway`, `git-pulse`) operate independent CI/CD pipelines using standardized GitHub Actions workflows, Vercel Deploy Hooks, and Central Gateway Slack routing.
+Both Prism Hub sub-repositories (`central-gateway`, `firstlight`) operate independent CI/CD pipelines using standardized GitHub Actions workflows, Vercel Deploy Hooks, and Central Gateway Slack routing.
 
 ---
 
@@ -9,9 +9,8 @@ All three Prism Hub sub-repositories (`wonderlab`, `central-gateway`, `git-pulse
 Triggered on pushes and pull requests to `develop` and `main`, running decoupled parallel jobs on `ubuntu-latest` (Node `24`, `pnpm 12.11.2`):
 
 1. **`quality`**: `db:generate` -> `pnpm format:check` -> `pnpm lint` (`--max-warnings 0`) -> `pnpm typecheck`
-2. **`unit-tests`**: `db:generate` -> `pnpm test` (Vitest / Jest)
-3. **`e2e-tests`** _(Wonderlab)_: `postgres:16-alpine` service container -> `prisma migrate deploy` -> `db:seed` -> `pnpm test:e2e`
-4. **`build`**: Depends on `quality` & `unit-tests` -> runs `pnpm build` for both Next.js client and NestJS server
+2. **`unit-tests`**: `db:generate` -> `pnpm test` (Jest)
+3. **`build`**: Depends on `quality` & `unit-tests` -> runs `pnpm build` for both Next.js client and NestJS server
 
 CI status summaries are dispatched to Slack `#ci-cd` via Central Gateway (`POST /api/v1/notifications/slack/ci`).
 
@@ -45,9 +44,8 @@ flowchart TD
 
 | Service             | Client (`vercel.app` / Domain)                                                 | Server API (`/api/v1`)                             | GitHub Deployment Environments                                   |
 | :------------------ | :----------------------------------------------------------------------------- | :------------------------------------------------- | :--------------------------------------------------------------- |
-| **Wonderlab**       | [wonderlab.io.vn](https://wonderlab.io.vn)                                     | `https://wonderlab-server.vercel.app/api/v1`       | `main - wonderlab-server`, `main - wonderlab-client`             |
 | **Central Gateway** | [central-gateway-client.vercel.app](https://central-gateway-client.vercel.app) | `https://central-gateway-server.vercel.app/api/v1` | `main - central-gateway-server`, `main - central-gateway-client` |
-| **Git Pulse**       | [git-pulse-app.vercel.app](https://git-pulse-app.vercel.app)                   | `https://git-pulse-server.vercel.app/api/v1`       | `main - git-pulse-server`, `main - git-pulse-client`             |
+| **Firstlight**      | [firstlight-client.vercel.app](https://firstlight-client.vercel.app)           | `https://firstlight-server.vercel.app/api/v1`      | `main - firstlight-server`, `main - firstlight-client`           |
 
 - Server production builds on Vercel run `prisma generate && (if [ -n "$DATABASE_URL" ]; then prisma migrate deploy; fi) && nest build`.
 - `git-activity.yml` dispatches push, branch creation, and PR merge events to Slack `#git-activity` via Central Gateway.

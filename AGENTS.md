@@ -1,6 +1,6 @@
 # AGENTS.md — Prism Hub Unified AI Coding Guidelines
 
-Authoritative engineering rulebook for AI coding assistants operating anywhere in the **Prism Hub** ecosystem (`services/wonderlab`, `services/central-gateway`, `services/git-pulse`, and `services/firstlight`).
+Authoritative engineering rulebook for AI coding assistants operating anywhere in the **Prism Hub** ecosystem (`services/central-gateway` and `services/firstlight`).
 
 > [!CRITICAL]
 >
@@ -8,11 +8,9 @@ Authoritative engineering rulebook for AI coding assistants operating anywhere i
 >
 > 1. **Primary Hub Workspace**: Operate from the `prism-hub` root workspace, editing target service files under `services/<service>/`. All consolidated documentation lives in `docs/` (`docs/shared/` + `docs/<service>/`) and all skills live in `.agents/skills/`.
 > 2. **Parallel Worktrees & Standard Ports**: Git worktrees and isolated agent workspaces (e.g. `git worktree`, subagent/swarm `share` or `branch` modes) are permitted for parallel AI coding; clean up temporary worktrees once merged/landed. Primary dev servers run on their assigned standard ports:
->    - **Wonderlab**: Client `http://localhost:4100` | Server `http://localhost:4101` (`/api/v1`)
 >    - **Central Gateway**: Client `http://localhost:5100` | Server `http://localhost:5101` (`/api/v1`)
->    - **Git Pulse**: Client `http://localhost:6100` | Server `http://localhost:6101` (`/api/v1`)
 >    - **Firstlight**: Client `http://localhost:7100` | Server `http://localhost:7101` (`/api/v1`)
->    - **Database**: Shared PostgreSQL 16 on `127.0.0.1:5432` (`wonderlab`, `central_gateway`, `git_pulse`, `firstlight`)
+>    - **Database**: Shared PostgreSQL 16 on `127.0.0.1:5432` (`central_gateway`, `firstlight`)
 > 3. **Sub-Repo Trunk-Based Execution Workflow**:
 >    ```bash
 >    cd services/<service>
@@ -32,7 +30,7 @@ Authoritative engineering rulebook for AI coding assistants operating anywhere i
 - **Runtime & Package Manager**: Node `v24.x` (`.nvmrc`), `pnpm@12.11.2`. Never use `npm` or `yarn`.
 - **Makefile Orchestration**:
   - **Global (Unprefixed)**: `make init`, `make start`, `make db-up`, `make sync-db`, `make check`, `make status`, `make git-sync`, `make stop`, `make clean`.
-  - **Per-Service (`<svc>-*`)**: `make wonderlab-*`, `make central-gateway-*` (short alias `make gateway-*`), `make git-pulse-*`, `make firstlight-*` (e.g. `make wonderlab-sync-db`, `make gateway-start`, `make git-pulse-migrate NAME=...`, `make firstlight-start`).
+  - **Per-Service (`<svc>-*`)**: `make central-gateway-*` (short alias `make gateway-*`), `make firstlight-*` (e.g. `make gateway-start`, `make gateway-sync-db`, `make firstlight-start`, `make firstlight-migrate NAME=...`).
 - **Consolidated Documentation**: Never re-create `docs/`, `AGENTS.md`, `CONTRIBUTING.md`, `.agents/`, or `docker-compose.yml` inside `services/<service>/`; child repositories maintain only `README.md` pointing back here.
 
 ---
@@ -76,7 +74,7 @@ Authoritative engineering rulebook for AI coding assistants operating anywhere i
   - **`useRef` for High-Frequency State**: Store animation handles, Canvas contexts, workers, and iteration counters in `useRef`, throttling React state updates.
   - **Component Granularity**: Split controls from heavy canvas/data siblings; stabilize callbacks passed to `React.memo` children via `useCallback`.
 - **Unified Verification (`make <svc>-check` / `pnpm check`)**:
-  - Always run `pnpm check` (`format:check`, `lint` `--max-warnings 0`, `typecheck`, `test`, plus `test:e2e` for Wonderlab) before claiming completion.
+  - Always run `pnpm check` (`format:check`, `lint` `--max-warnings 0`, `typecheck`, `test`) before claiming completion.
   - Keep `pnpm build` / `make <svc>-build` separate from `pnpm check` so local verification stays fast and never rewrites `.next/` while `next dev` is running; run explicit `pnpm build` only when verifying production packaging or before releases (CI runs its own isolated `build` job).
   - Follow lean, core-only testing (`docs/shared/testing-and-quality.md`): test math engines, security/crypto logic, auth/permissions, and high-value E2E; forbid bloat unit tests for UI wrappers, static dictionaries, or pass-through mocks.
 - **Dev Server Standard (`pnpm dev` Only)**:
@@ -94,55 +92,17 @@ Authoritative engineering rulebook for AI coding assistants operating anywhere i
 
 ---
 
-## 5. Service Scope: `services/wonderlab/`
-
-Refer to [`.agents/skills/wonderlab-frontend-design/SKILL.md`](.agents/skills/wonderlab-frontend-design/SKILL.md) and [`docs/wonderlab/`](docs/wonderlab/architecture.md).
-
-- **Architecture**: BFF Auth Proxy delegating login, registration, and Google Auth to Central Gateway via S2S, syncing local shadow profiles (`id`, `username`, `email`, `role`, `avatarUrl`, `isActive`) with zero local password fallbacks and offline JWT cookie validation (`Role.ADMIN` required for `/admin`).
-- **UI Standard ("Clean Paper & Lab Editorial")**:
-  - Slate-100 canvas (`#f1f5f9`), crisp white cards (`#ffffff`), hairline borders (`border-slate-300/85`), soft layered shadows, semantic accents (Cobalt Blue `#2563eb` physics, Amber `#d97706` probability, Violet `#7c3aed` paradox, Emerald `#059669` logic).
-  - Fonts: `Be Vietnam Pro` (sans/body), `Space Grotesk` (headings `h2` standardized to `18px`), `JetBrains Mono` (`tabular-nums`).
-  - **Mathematical Typography**: Forbid raw ASCII math (`n/3`, `x^2`, `sqrt`, `sum`) with variables; require `<MathFraction>`, `<sup>`, `<sub>`, `&radic;`, or LaTeX `\frac{}{}`. Single exception: constant arithmetic ratios (`2/3`, `1/3`, `50/50`).
-  - **Anti-AI Slop**: No purple/pink gradients on buttons/text; no stacked muddy glassmorphism; asymmetric Bento grids instead of cookie-cutter 3-column boxes; no SaaS buzzwords; calibrated radiuses (`rounded-md`/`lg`/`xl`); max 2 nested border boxes; zero tech boasting, dev narration, localhost endpoints, or fake stats in public UI.
-- **SEO & Dynamic OG**: Typed `sitemap.ts` / `robots.ts` disallowing `/admin`, `/my-account`, `/api/`; `generateMetadata` without duplicating `| Wonderlab`; `schema-dts` JSON-LD sanitized with `.replace(/</g, '\\u003c')`; `1200x630` `opengraph-image.tsx` loading local `Be Vietnam Pro` TTFs from `client/src/assets/fonts/`.
-
----
-
-## 6. Service Scope: `services/central-gateway/`
+## 5. Service Scope: `services/central-gateway/`
 
 Refer to [`.agents/skills/gateway-frontend-design/SKILL.md`](.agents/skills/gateway-frontend-design/SKILL.md), [`.agents/skills/gateway-auth-sso/SKILL.md`](.agents/skills/gateway-auth-sso/SKILL.md), and [`docs/central-gateway/`](docs/central-gateway/architecture.md).
 
-- **Role**: Ecosystem **IAM Master**, **OAuth2 Authorization Code + PKCE (`S256`)** SSO Hub, Slack Block Kit notification broker, and admin user/service control plane.
+- **Role**: Ecosystem **IAM Master**, **OAuth2 Authorization Code + PKCE (`S256`)** SSO Hub, Slack Block Kit notification broker, Cron Broker (`CronModule`), and admin user/service control plane.
 - **Guards**: Backend S2S endpoints enforce `ApiKeyGuard` (strict HMAC-SHA256); notification endpoints enforce `NotificationAuthGuard` (S2S HMAC or timing-safe `Bearer GATEWAY_SECRET_KEY`); user/admin management uses `AdminOrS2SGuard`. Session cookies (`gateway_session`) must be `HttpOnly`, `SameSite: Lax`, and `Secure` in production.
 - **UI Standard ("Cosmic Violet & Frosted Glass")**: Deep sky gradient (`#130624` -> `#631f8f`), frosted cards (`backdrop-blur-2xl`, `bg-white/[0.08]`, `border-white/20`), capsule pill inputs, glowing solid white action buttons, isolated canvas starfield + mountain/pine silhouettes respecting `prefers-reduced-motion`.
 
 ---
 
-## 7. Service Scope: `services/git-pulse/`
-
-Refer to [`.agents/skills/gitpulse-frontend-design/SKILL.md`](.agents/skills/gitpulse-frontend-design/SKILL.md) and [`docs/git-pulse/`](docs/git-pulse/architecture.md).
-
-- **Brand Naming**: Strictly named **`Git Pulse`** (spaced, never `Git-Pulse`).
-- **Token & AI Key Vault Cryptographic Security**:
-  - GitHub PATs/OAuth tokens (`git_accounts`) and personal AI provider keys (`ai_connections`, e.g., Google Gemini) encrypted at rest via **AES-256-GCM** + **Per-User HKDF (`crypto.hkdfSync`)** (`keyVersion` rotation, production fail-fast `ENCRYPTION_KEY`/`GITHUB_TOKEN_ENCRYPTION_KEY`).
-  - Automatic over-privileged scope detection (`delete_repo`, `admin:org`), Fine-Grained PAT `expiresAt` tracking, zero-leak regex redaction (`ghp_`, `github_pat_`, `gho_`, `gp_mcp_`, `AIza...`, `AQ....`, `sk-...`, `gsk_...`), immutable `token_audit_logs`, and `@Throttle` (max 5 req/min) on PAT/OAuth/AI-key/MCP-key routes.
-- **Stateless MCP Server (`POST /api/v1/mcp`)**:
-  - Streamable HTTP (`@modelcontextprotocol/sdk`, `sessionIdGenerator: undefined`) authenticated via `McpAuthGuard` and scoped `gp_mcp_...` API keys stored solely as SHA-256 `tokenHash` in `mcp_api_keys` (plaintext shown once in `SettingsModal` -> `McpKeysSection`).
-  - Exposes GitHub activity/PR resolution, `TrackingTask` PR group management (`create_task_group`, `add_prs_to_task_group`, `sync_task_pr_states`), dual-mode standup reporting (`summarize_prs_ai` via BYOK Gemini/Groq or `save_report` with `AiEngineType.MCP_AGENT`), non-secret settings, and Parabol draft submission — keeping all credential onboarding strictly on the Web UI.
-- **Auto Daily Standup (`AutoStandupModule`)**:
-  - Multi-job per user in `SettingsModal` -> **Standup Schedule** (`AutoStandupSection`: flat job card list with platform badge, inline Status switch, Add/Edit/Delete via `ConfirmModal`/Run Now, exact `HH:mm` + IANA timezone + weekdays, per-job GitHub scope overrides `includePersonal`/`includedOrgs`, per-job AI provider/model selector with live availability check & ordered `aiFallbackModels` failover list, reporting platform/account/meeting selection, Draft vs. Share immediately), reusing `UserSettings.customPrompt` for AI formatting; delivery outcomes log into `report_submissions` for the wide 2-tab paginated `ReportHistoryModal` (**Summary History** & **Submission History**).
-  - Backed by `auto_standup_configs` (1-to-many per user, `cronJobId`/`cronJobKey`) and `auto_standup_runs` (`@@unique([configId, runDate])`), each job synced individually to Central Gateway Cron Broker (`standup-<configId>` -> `POST /api/v1/internal/cron/daily-standup/:configId` guarded by `CronSecretGuard` / `CRON_SECRET`) for exact-time execution in its configured timezone.
-- **Desktop Web Push (`PushModule`, spec [`docs/shared/web-push.md`](docs/shared/web-push.md))**:
-  - Per-app VAPID Web Push (`push_subscriptions`, `user_settings.push_preferences`, `/api/v1/push/*`, `client/public/sw.js`) adhering to the shared Prism Hub `WebPushPayloadV1` format (`Wonderlab` and `Central Gateway` tracked in backlog for future adoption).
-  - Dispatches native OS notifications strictly for scheduled Auto Standup `CRON` runs (`SUCCESS`, `FAILED`, optional `SKIPPED_NO_ACTIVITY`), auto-cleans stale `404`/`410 Gone` subscriptions, deep-links clicks to `/?open=history` or `/?open=auto-standup`, and exposes per-browser opt-in + device list + test delivery in `SettingsModal` -> **Standup Schedule** (`PushNotificationsSection`).
-- **UI Standard ("Precision Developer Dark")**:
-  - Tailwind Cool Slate Elevated surfaces over `#0F172A` (`slate-900`) canvas: `.gp-card` (`#1E293B` / `rgba(30,41,59,0.86)`), `.gp-modal-surface`, `.gp-glass-panel`, elevated nested `#273549`, recessed `#152033` inputs, crisp `#334155` borders, `#94A3B8` muted text, `Sky-500` (`#0EA5E9`) primary accent; `Plus Jakarta Sans`, `Inter`, `JetBrains Mono`.
-  - Interactive pointer-driven `InteractiveBackdrop` (deactivates cleanly on pointer exit) paired with Pause/Play ambient motion toggle (`useAmbientMotionPreference`) and `IntroScreen`. Strictly forbid idle continuous RAF starfields, scanline overlays, spinning logos, radar/sci-fi jargon, internal crypto boasting, or native `window.alert()` / `window.confirm()`.
-  - Standard primitives (`ShowcaseCard`, `DropdownMenu`, `Select`, `Input`, `SegmentedControl`, `<dialog>` `ModalDialog`), pinned header + inner `custom-scrollbar` + footer shell, select-driven AI provider console (personal `Groq Cloud` LPU & `Google Gemini` BYOK connections, live availability verification), 3-mode activity scanner ('Tất cả', 'Theo Task', 'Theo Repo'), Cockpit commit selector modal with persistent localStorage filters, full `vi`/`en` UI i18n decoupled from AI report language.
-
----
-
-## 8. Service Scope: `services/firstlight/`
+## 6. Service Scope: `services/firstlight/`
 
 Refer to [`.agents/skills/firstlight-frontend-design/SKILL.md`](.agents/skills/firstlight-frontend-design/SKILL.md) and [`docs/firstlight/`](docs/firstlight/architecture.md).
 
@@ -155,7 +115,7 @@ Refer to [`.agents/skills/firstlight-frontend-design/SKILL.md`](.agents/skills/f
 
 ---
 
-## 9. Non-Negotiable Agent Rules & Knowledge Persistence
+## 7. Non-Negotiable Agent Rules & Knowledge Persistence
 
 1. **Read Before Writing**: Inspect target files and specs before editing.
 2. **No Fake Completions**: Never claim completion without executing verification (`pnpm check` / `make <svc>-check` / script tests) and observing outputs.

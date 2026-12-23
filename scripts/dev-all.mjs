@@ -7,9 +7,7 @@ import { fileURLToPath } from 'node:url';
 const ROOT_DIR = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 
 const SERVICE_CONFIGS = [
-  { name: 'wonderlab', color: '\x1b[1;34m', label: 'WONDERLAB' },
   { name: 'central-gateway', color: '\x1b[1;35m', label: 'GATEWAY' },
-  { name: 'git-pulse', color: '\x1b[1;32m', label: 'GIT-PULSE' },
   { name: 'firstlight', color: '\x1b[1;33m', label: 'FIRSTLIGHT' },
 ];
 

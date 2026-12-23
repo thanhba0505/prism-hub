@@ -52,11 +52,9 @@ To create or update the Slack application, use the following App Manifest in the
 
 | Channel Name              | Channel ID    | Mapped Event Types | Primary Producer                         |
 | :------------------------ | :------------ | :----------------- | :--------------------------------------- |
-| **`#ci-cd`**              | `C0CGL8EBFT2` | `ci`               | Wonderlab CI, Gateway CI                 |
-| **`#deployments`**        | `C0CGL8EHU9E` | `deploy`           | Wonderlab Deploy, Gateway Deploy         |
-| **`#git-activity`**       | `C0CFRUJUCSE` | `git`              | GitHub Push, Branches, PRs, Dependabot   |
-| **`#wonderlab-feedback`** | `C0CFAFQH739` | `feedback`         | Wonderlab Community Simulation Proposals |
-| **`#wonderlab-comments`** | `C0CFAFQRU2K` | `comment`          | Wonderlab Community Discussions          |
+| **`#ci-cd`**        | `C0CGL8EBFT2` | `ci`               | Gateway CI, Firstlight CI              |
+| **`#deployments`**  | `C0CGL8EHU9E` | `deploy`           | Gateway Deploy, Firstlight Deploy      |
+| **`#git-activity`** | `C0CFRUJUCSE` | `git`              | GitHub Push, Branches, PRs, Dependabot |
 
 ---
 
@@ -74,7 +72,7 @@ In your upstream project's GitHub Actions workflow:
       -H "Content-Type: application/json" \
       -H "Authorization: Bearer $GATEWAY_SECRET_KEY" \
       -d '{
-        "project": "wonderlab",
+        "project": "firstlight",
         "status": "STARTED",
         "version": "0.16.0",
         "commit": "${{ github.sha }}",

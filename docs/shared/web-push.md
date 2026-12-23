@@ -4,7 +4,7 @@ Authoritative specification for **per-app desktop/browser Web Push notifications
 
 > [!IMPORTANT]
 >
-> **Origin Isolation Principle**: Because Wonderlab (`wonderlab.io.vn`), Central Gateway (`central-gateway-client.vercel.app`), and Git Pulse (`git-pulse-app.vercel.app`) run on independent origins and databases, **each service owns its own VAPID keys, `push_subscriptions` table, `/api/v1/push/*` endpoints, and `public/sw.js` Service Worker**. Users opt in strictly on the apps they actually use—never cross-prompted or spammed across unrelated apps—while every service shares the exact same payload format, API contract, and Service Worker behavior below.
+> **Origin Isolation Principle**: Because Central Gateway (`central-gateway-client.vercel.app`), Firstlight (`firstlight-client.vercel.app`), and future ecosystem services run on independent origins and databases, **each service owns its own VAPID keys, `push_subscriptions` table, `/api/v1/push/*` endpoints, and `public/sw.js` Service Worker**. Users opt in strictly on the apps they actually use—never cross-prompted or spammed across unrelated apps—while every service shares the exact same payload format, API contract, and Service Worker behavior below.
 
 ---
 
@@ -15,7 +15,7 @@ All services serialize push notifications using this JSON structure:
 ```ts
 export interface WebPushPayloadV1 {
   version: 1;
-  app: 'git-pulse' | 'wonderlab' | 'central-gateway';
+  app: 'central-gateway' | 'firstlight' | string;
   eventType: string; // e.g. 'auto_standup.completed', 'push.test'
   title: string;
   body: string;
@@ -31,7 +31,7 @@ export interface WebPushPayloadV1 {
 
 ### Security & Anti-Spam Rules
 - **Zero Secret Leakage**: Never embed tokens, API keys, passwords, or private diff/source snippets in `title`, `body`, or `meta` (notifications may appear on lock screens).
-- **Stable Deduplication Tags**: Format `tag` deterministically per logical event (e.g. `git-pulse-auto-standup-<configId>-<runDate>`) so retries replace the existing OS banner instead of stacking duplicates.
+- **Stable Deduplication Tags**: Format `tag` deterministically per logical event (e.g. `central-gateway-alert-<eventId>-<date>`) so retries replace the existing OS banner instead of stacking duplicates.
 - **Explicit User Opt-In**: Call `Notification.requestPermission()` strictly inside an explicit button click handler (never on page load).
 
 ---
@@ -104,6 +104,5 @@ VAPID_SUBJECT=mailto:admin@prism-hub.local
 
 | Service | Status | Scope / Notes |
 | :------ | :----- | :------------ |
-| **Git Pulse** (`services/git-pulse`) | **Implemented** | Desktop Web Push for scheduled Auto Standup jobs (`CRON` runs: `SUCCESS`, `FAILED`, optional `SKIPPED_NO_ACTIVITY`), device management & test button in `SettingsModal` -> **Standup Schedule**. |
-| **Wonderlab** (`services/wonderlab`) | **Backlog (Later)** | Adopt this v1 spec when user-facing browser alerts are needed for simulation request approvals or comment replies. |
 | **Central Gateway** (`services/central-gateway`) | **Backlog (Later)** | Adopt this v1 spec when browser alerts are needed for admin/ops control-plane events alongside Slack notifications. |
+| **Firstlight** (`services/firstlight`) | **Backlog (Later)** | Adopt this v1 spec when optional browser reminders or focus alerts are added. |

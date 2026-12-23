@@ -14,12 +14,11 @@
 
 ## 2. `.agents/skills/` Catalog
 
-| Skill                           | Scope           | Focus                                                                                           |
-| :------------------------------ | :-------------- | :---------------------------------------------------------------------------------------------- |
-| **`wonderlab-frontend-design`** | Wonderlab       | _"Clean Paper & Lab Editorial"_, `<MathFraction>` / LaTeX math, Anti-AI slop, 1200x630 OG cards |
-| **`gateway-frontend-design`**   | Central Gateway | _"Cosmic Violet & Frosted Glass"_, starfield canvas, silhouette layers, glass primitives        |
-| **`gateway-auth-sso`**          | Central Gateway | OAuth2 Authorization Code + PKCE (`S256`), `gateway_session` cookies, fail-fast error codes     |
-| **`gitpulse-frontend-design`**  | Git Pulse       | _"Precision Developer Dark"_ (`#0F172A` Cool Slate), `InteractiveBackdrop`, a11y, `vi`/`en` UI  |
+| Skill                          | Scope           | Focus                                                                                        |
+| :----------------------------- | :-------------- | :------------------------------------------------------------------------------------------- |
+| **`gateway-frontend-design`**  | Central Gateway | _"Cosmic Violet & Frosted Glass"_, starfield canvas, silhouette layers, glass primitives     |
+| **`gateway-auth-sso`**         | Central Gateway | OAuth2 Authorization Code + PKCE (`S256`), `gateway_session` cookies, fail-fast error codes  |
+| **`firstlight-frontend-design`** | Firstlight    | _"Ambient Zen"_ 4 Circadian themes, `HorizonLightField` v2, Solar Clock, Smart Omnibar bangs |
 
 ---
 

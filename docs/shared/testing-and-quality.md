@@ -32,9 +32,9 @@
 Prism Hub optimizes CI feedback speed (< 5s unit suites) by focusing strictly on mission-critical logic:
 
 - **What MUST Be Tested**:
-  - **Core Algorithms & Math**: Wonderlab paradox engines and probability convergence (Vitest), Git Pulse PR/commit parsers & aggregation helpers.
-  - **Security & Backend Services**: Password hashing (`Argon2id`), JWT/OAuth2 PKCE flows, HKDF + AES-256-GCM encryption/redaction, S2S HMAC verification, and notification routing (`*.spec.ts`).
-  - **High-Value E2E Flows**: NestJS HTTP lifecycle tests (`/health`, `/auth` in `server/test/*.e2e-spec.ts`).
+  - **Core Algorithms & Utilities**: Firstlight sync/merge & weather cache logic, URL sanitization, and state normalization.
+  - **Security & Backend Services**: Password hashing (`Argon2id`), JWT/OAuth2 PKCE flows, S2S HMAC verification, and notification routing (`*.spec.ts`).
+  - **High-Value E2E Flows**: NestJS HTTP lifecycle tests where applicable.
 - **What Must NOT Be Tested (Zero Test Bloat)**:
   - Generic UI wrapper components (buttons, modals, inputs), static dictionaries, trivial helpers (`cn()`), or pass-through controller mocks.
 - **No Skipped / Relaxed Tests**: Never commit `it.skip` or silence failures to make `make check` pass.
@@ -49,4 +49,4 @@ Before committing or pushing directly to `develop` inside any service:
 make <service>-check   # or pnpm check inside services/<service>
 ```
 
-Executes in fail-fast order: `format:check` -> `lint` -> `typecheck` -> `test` (-> `test:e2e` on Wonderlab). Production builds (`pnpm build` / `make <service>-build`) run separately so local verification stays fast and never overwrites `.next/` under `next dev`.
+Executes in fail-fast order: `format:check` -> `lint` -> `typecheck` -> `test`. Production builds (`pnpm build` / `make <service>-build`) run separately so local verification stays fast and never overwrites `.next/` under `next dev`.
